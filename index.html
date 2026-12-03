@@ -694,4 +694,12 @@ submitAuth=async function(){await savaOriginalSubmitAuth();try{const {data}=awai
 
 try{updateUI();renderHome();renderStatusPage();renderShorts()}catch(e){}
 checkAutoLogin().then(auto=>{if(!auto){['home','chat','meet','call','status','profile','vip','group'].forEach(x=>{let el=document.getElementById('screen-'+x);if(el)el.classList.add('hidden')});document.getElementById('screen-login').classList.remove('hidden');updateFloatingButtons('login')}})
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('SAVAchat offline ready'))
+      .catch(error => console.error(error));
+  });
+}
 </script></body></html>
