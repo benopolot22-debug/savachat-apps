@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#000;display:flex;justify-content:center;height:100vh;height:100dvh;overflow:hidden}.phone{width:100%;max-width:420px;background:#0A1128;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;color:#fff;border-left:2px solid #FF2E88;border-right:2px solid #FF2E88}.hidden{display:none!important}#screen-home{min-height:0;overflow:hidden}#screen-home>.chatList{min-height:0}
+.savaHeader{background:linear-gradient(180deg,#1E3A8A,#1D4ED8);padding:14px;text-align:center;border-bottom:2px solid #FF2E88}.savaHeader h1{font-size:38px;font-weight:900;color:#fff}.savaHeader h1 span{color:#FF2E88}
+.pill{background:#1E3A8A;border:1px solid #38BDF8;padding:6px 10px;border-radius:15px;font-size:12px;font-weight:700;color:#fff;cursor:pointer}.section{font-size:20px;font-weight:900;color:#fff;border-bottom:3px solid #FF2E88;display:inline-block;padding:0 0 3px;margin:14px 15px 0}
+.recents{display:flex;gap:20px;padding:14px 15px;overflow-x:auto}.recent{text-align:center;cursor:pointer;flex-shrink:0}.circle{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;position:relative;overflow:hidden;cursor:pointer;border:3px solid #FF2E88;box-shadow:0 0 12px rgba(255,46,136,.6);background:#1E293B}.circle img{width:100%;height:100%;object-fit:cover}.online{position:absolute;bottom:4px;right:4px;width:14px;height:14px;background:#25D366;border:2px solid #0A1128;border-radius:50%}.recent small{font-size:14px;font-weight:700;display:block;margin-top:6px}
+.chatList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 15px 110px}.chatRow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,46,136,.25);cursor:pointer}.avatar{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;flex-shrink:0;overflow:hidden;cursor:pointer;border:2px solid #FF2E88;background:#1E293B}.avatar img{width:100%;height:100%;object-fit:cover}.circleCheck{width:32px;height:32px;border-radius:50%;border:2px solid #38BDF8;flex-shrink:0}
+.searchPill{display:flex;align-items:center;background:#1E3A8A;border:1.5px solid #38BDF8;border-radius:20px;padding:5px 7px 5px 12px;gap:6px;min-width:0}.searchPill input{flex:1;min-width:0;width:0;background:transparent;border:0;outline:none;color:#fff;font-size:14px}.searchPill input::placeholder{color:#93C5FD;opacity:1}.searchPill input::-webkit-search-cancel-button{-webkit-appearance:none}.searchIconBtn{box-sizing:border-box;flex:0 0 28px;width:28px;height:28px;min-width:28px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#FF2E88;color:#fff;cursor:pointer;padding:0}.searchIconBtn svg{display:block;width:14px;height:14px;flex:none;overflow:visible}.searchIconBtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.findMoreResults{margin:6px 15px 0;max-height:210px;overflow-y:auto;border:1px solid rgba(56,189,248,.45);border-radius:12px;background:#0F1B3D}.findMoreResult{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(255,46,136,.2);cursor:pointer}.findMoreResult:last-child{border-bottom:0}.findMoreResult:active{background:#1E3A8A}.findMoreAvatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1E3A8A;border:1px solid #FF2E88;font-weight:800;flex-shrink:0}.findMoreMeta{min-width:0;flex:1}.findMoreMeta small{display:block;color:#93C5FD;margin-top:2px}.findMoreMessage{padding:12px;color:#93C5FD;font-size:13px;text-align:center}
+.bottom{display:flex;gap:10px;padding:10px;background:#1E3A8A;border-top:2px solid #FF2E88;z-index:100;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:420px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.nav{flex:1;text-align:center;padding:13px;border:1.5px solid #38BDF8;border-radius:12px;cursor:pointer;background:#0A1128;color:#fff;font-weight:700}.nav.active{background:#FF2E88;border-color:#FF2E88;box-shadow:0 0 14px rgba(255,46,136,.6)}
+.login{padding:25px 20px}.input{width:100%;padding:14px;border:1.5px solid #38BDF8;border-radius:12px;margin-bottom:12px;background:#0F1B3D;color:#fff;outline:none}.input::placeholder{color:#93C5FD}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.chip{border:1px solid #38BDF8;padding:8px 14px;border-radius:20px;cursor:pointer;background:#0F1B3D;color:#fff}.chip.on{background:#FF2E88;border-color:#FF2E88}
+.btn{width:100%;background:#FF2E88;color:#fff;padding:15px;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;margin-top:10px}.btn.purple{background:#7C3AED}.btn.red{background:#FF3B30}.btn.orange{background:#FF9500}.btn.gray{background:#1E293B;color:#fff;border:1px solid #38BDF8}
+.chatHead{background:#1E3A8A;color:#fff;padding:12px;display:flex;align-items:center;gap:12px;border-bottom:2px solid #FF2E88}.chatHead button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}.headAvatar{width:42px;height:42px;border-radius:50%;background:#fff;color:#1E3A8A;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;overflow:hidden;flex-shrink:0;border:2px solid #FF2E88}.headAvatar img{width:100%;height:100%;object-fit:cover}
+.enc{background:#1E293B;color:#FDE68A;text-align:center;padding:6px;margin:10px;border-radius:8px;font-size:12px}.msgs{flex:1;overflow-y:auto;padding:0 10px;display:flex;flex-direction:column}.bubble{padding:10px 12px;border-radius:12px;margin:6px;max-width:80%;font-size:14px}.bubble.me{background:#FF2E88;align-self:flex-end}.bubble.them{background:#1E293B;border:1px solid #38BDF8;align-self:flex-start}.bubble.sticker{background:transparent!important;border:none!important;font-size:52px!important;padding:2px!important}
+.inputRow{display:flex;gap:8px;padding:8px;background:#0A1128;align-items:center;border-top:1px solid #FF2E88}.inputRow input{flex:1;background:#1E293B;border:1px solid #38BDF8;padding:11px;border-radius:20px;outline:none;color:#fff}.iconBtn{font-size:22px;background:none;border:none;cursor:pointer;color:#fff}.sendBtn{background:#FF2E88;color:#fff;width:40px;height:40px;border-radius:50%;border:none;font-size:18px;cursor:pointer}
+.meet{padding:15px;overflow-y:auto;flex:1;padding-bottom:100px}.card{height:260px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:15px 0;text-align:center;padding:15px;border:2px solid #FF2E88}.actions{display:flex;gap:10px}.actions button{flex:1;padding:14px;border:none;border-radius:12px;color:#fff;font-weight:900;cursor:pointer}
+.call{background:#0A1128;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}.callAvatar{width:120px;height:120px;border-radius:50%;background:#FF2E88;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:900;overflow:hidden;border:3px solid #FF2E88}.callVideoStage{width:100%;max-width:360px;position:relative;min-height:180px;display:flex;align-items:center;justify-content:center;margin:12px auto}.callVideoStage video{width:100%;max-height:42vh;background:#111;border-radius:14px;object-fit:cover}.callLocalVideo{position:absolute!important;right:8px;bottom:8px;width:96px!important;height:128px;max-height:22vh!important;border:2px solid #FF2E88}.callControls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.callControls button{border:0;border-radius:24px;padding:13px 17px;color:#fff;font-weight:800;background:#1E3A8A}.callControls .endCall{background:#FF3B30}.incomingCallBox{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}.incomingCallCard{width:100%;max-width:360px;background:#0F1B3D;border:2px solid #FF2E88;border-radius:20px;padding:22px;text-align:center}.incomingCallCard button{border:0;border-radius:22px;padding:13px 18px;color:#fff;font-weight:800;margin:8px 4px}.incomingCallCard .accept{background:#16A34A}.incomingCallCard .decline{background:#FF3B30}
+.cardBox{border:1.5px solid #38BDF8;border-radius:12px;padding:14px;margin:12px 15px;background:#0F1B3D}.profileAvatar{width:90px;height:90px;border-radius:50%;background:#FF2E88;display:flex;align-items:center;justify-content:center;font-size:32px;margin:15px auto 5px;cursor:pointer;overflow:hidden;border:3px solid #FF2E88}.profileAvatar img{width:100%;height:100%;object-fit:cover}
+.statusCircle{width:56px;height:56px;border-radius:50%;padding:3px;background:conic-gradient(#FF2E88 0 100%,#1E293B 0);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}.statusInner{width:48px;height:48px;border-radius:50%;background:#0A1128;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden}.statusThumb{width:48px;height:48px;border-radius:10px;overflow:hidden;background:#1E293B;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px}
+.switch{width:50px;height:26px;background:#334155;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}.switch.on{background:#FF2E88}.switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%}.switch.on::after{left:27px}
+textarea.input{height:80px;resize:none}select.input{appearance:none}.statusView{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:99;display:flex;flex-direction:column}.progress{height:4px;background:#333;margin:10px}.progress div{height:100%;background:#FF2E88;width:0%}.statusMedia{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;position:relative}.statusMedia img,.statusMedia video{max-width:100%;max-height:100%;border-radius:12px}
+.typeTabs{display:flex;gap:8px;margin-bottom:10px}.typeTabs div{flex:1;text-align:center;padding:12px;border-radius:12px;border:1px solid #38BDF8;cursor:pointer;font-weight:700;background:#0F1B3D}.uploadBox{border:2px dashed #FF2E88;border-radius:14px;padding:20px;text-align:center;cursor:pointer;margin-bottom:12px;background:#0F1B3D}.uploadBox img,.uploadBox video{max-width:100%;max-height:220px;border-radius:10px;margin-top:10px}
+.filterRow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.filterBtn{padding:6px 12px;border-radius:20px;border:1px solid #38BDF8;cursor:pointer;font-size:13px;background:#0F1B3D;color:#fff}.filterBtn.on{background:#FF2E88}
+.likeBtn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:14px}.likeBtn.liked{background:#FF2E88}.bigHeart{position:absolute;font-size:90px;animation:hp .8s forwards;pointer-events:none;z-index:5}@keyframes hp{0%{transform:scale(0);opacity:0}30%{transform:scale(1.3);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.reactionRow{display:flex;gap:6px;justify-content:center;margin:10px 0}.reactionRow button{background:rgba(255,255,255,.15);border:none;font-size:24px;width:44px;height:44px;border-radius:50%;cursor:pointer}.likeCount{font-size:13px;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:20px;cursor:pointer;display:inline-block}
+.stickerPanel{background:#0F1B3D;border-top:1px solid #FF2E88;max-height:320px;overflow:hidden;display:flex;flex-direction:column}.stickerTabs{display:flex;gap:4px;padding:8px;overflow-x:auto;border-bottom:1px solid #38BDF8}.stickerTabs div{padding:8px 12px;border-radius:20px;background:#1E293B;cursor:pointer;font-size:13px;white-space:nowrap}.stickerTabs div.on{background:#FF2E88}.stickerGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;overflow-y:auto}.stickerItem{font-size:42px;text-align:center;padding:10px;border-radius:12px;cursor:pointer;background:#1E293B}.emojiGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:10px;overflow-y:auto}.emojiGrid div{font-size:26px;text-align:center;padding:6px;cursor:pointer}
+.commentSheet{background:#0F1B3D;border-radius:20px 20px 0 0;max-height:70vh;display:flex;flex-direction:column;overflow:hidden}.commentItem{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #334155}.commentAvatar{width:36px;height:36px;border-radius:50%;background:#FF2E88;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;border:2px solid #FF2E88;overflow:hidden}
+.dpViewer{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:200;display:flex;flex-direction:column}.dpAvatarBig{width:280px;height:280px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:900;overflow:hidden;border:4px solid #FF2E88}.dpAvatarBig img{width:100%;height:100%;object-fit:cover}
+.updatesTabs{display:flex;gap:8px;padding:10px 15px;border-bottom:1px solid #FF2E88;position:sticky;top:0;z-index:10}.updatesTabs div{flex:1;text-align:center;padding:11px;border-radius:20px;background:#1E293B;cursor:pointer;font-weight:700;border:1px solid #38BDF8}.updatesTabs div.on{background:#FF2E88}
+.shortCard{background:#000;border-radius:16px;overflow:hidden;margin:12px 0;position:relative;height:480px;display:flex;flex-direction:column;justify-content:flex-end;border:1.5px solid #FF2E88}.shortCard video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}.shortOverlay{position:relative;z-index:2;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.85))}.shortActions{position:absolute;right:10px;bottom:90px;z-index:3;display:flex;flex-direction:column;gap:12px}.shortActionBtn{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid #FF2E88;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column}.shortActionBtn span{font-size:10px}.shortActionBtn.liked{background:#FF2E88}.shortViewer{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:150;display:flex;flex-direction:column}
+.meetBtn{position:fixed!important;right:18px;bottom:92px;width:68px;height:68px;border-radius:50%;background:#FF2E88;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(255,46,136,.7);z-index:100;border:3px solid #fff}
+.fab{position:fixed!important;right:18px;bottom:92px;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:100;border:3px solid #fff}.fab-label{position:fixed!important;right:18px;bottom:160px;background:#111;font-size:11px;font-weight:700;padding:5px 10px;border-radius:12px;z-index:100;pointer-events:none;white-space:nowrap}.scrollPad{padding-bottom:110px!important}
+.offlineBar{display:none;padding:8px;text-align:center;font-size:13px;font-weight:700}.offlineBar.offline{display:block;background:#FF3B30}.offlineBar.online{display:block;background:#25D366}.storageBar{background:#0F1B3D;border:1px solid #38BDF8;border-radius:10px;padding:10px;margin:10px 15px;font-size:12px;color:#93C5FD}
+/* Keep the app viewport still; only the chat list scrolls on Home. */
+html,body{height:100%;height:100dvh;overflow:hidden}
+.phone{height:100dvh;min-height:0}
+#screen-home{height:100%;min-height:0;overflow:hidden}
+#screen-home .chatList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:110px}
+
+.settingsScreen{min-height:0;overflow:hidden}
+.settingsScroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 0 15px;scrollbar-width:none}
+.settingsScroll::-webkit-scrollbar{display:none}
+.settingsProfile{text-align:center;padding:40px 15px 24px}
+.settingsProfile .profileAvatar{width:100px;height:100px;margin:15px auto 10px;font-size:38px}
+.settingsProfile h2{font-size:26px;margin:0 0 4px}
+.settingsInfo{color:#93C5FD;font-size:16px}
+.settingsBio{color:#93C5FD;font-size:14px;margin-top:2px}
+.settingsEdit{width:auto;padding:12px 22px;margin-top:18px;font-size:16px}
+.settingsStorage{margin-top:8px}
+@media(max-width:420px){.settingsProfile{padding-top:40px}.settingsProfile .profileAvatar{width:100px;height:100px}}
+
+/* SAVAchat on-screen toast notifications */
+#savaToastHost{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),396px);z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.savaToast{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid #38BDF8;border-left:4px solid #FF2E88;border-radius:14px;background:rgba(15,27,61,.97);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;font-weight:700;line-height:1.35;opacity:0;transform:translateY(-14px);animation:savaToastIn .22s ease-out forwards;backdrop-filter:blur(8px)}
+.savaToast.out{animation:savaToastOut .2s ease-in forwards}
+.savaToastIcon{font-size:20px;flex-shrink:0}
+@keyframes savaToastIn{to{opacity:1;transform:translateY(0)}}
+@keyframes savaToastOut{to{opacity:0;transform:translateY(-12px)}}
+
+
+/* Keep the Updates frame fixed while channel lists and channel feeds scroll independently. */
+#screen-status{height:100%;min-height:0;overflow:hidden}
+#updatesChannelsTab{display:flex;flex-direction:column;min-height:0;overflow:hidden!important;padding-bottom:0!important}
+#updatesChannelsTab:not(.hidden){display:flex}
+#updatesChannelsTab #channelList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:100px}
+#updatesChannelsTab #channelFeed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:100px}
+
+body.sava-light{background:#eef2ff!important;color:#172033!important}body.sava-light .phone{background:#f8fafc!important;color:#172033!important}body.sava-light .cardBox,body.sava-light .chatHead,body.sava-light .savaHeader,body.sava-light .bottom{background:#fff!important;color:#172033!important}body.sava-light .settingsInfo{color:#475569!important}body.sava-light .btn{color:#fff!important}
+
+/* WhatsApp-style tappable status rows and story rings */
+#updatesStatusTab .chatRow{cursor:pointer}
+#updatesStatusTab .statusCircle{background:conic-gradient(#25D366 0 78%,#FF2E88 78% 100%);padding:3px}
+#updatesStatusTab .statusCircle .statusInner{border:2px solid #0A1128}
+#updatesStatusTab .statusCircle .statusInner .statusThumb{width:100%;height:100%;border-radius:50%}
+</style></head><body><div class="phone" id="app">
+<div id="offlineBar" class="offlineBar">🟢 Online</div>
+<div id="screen-login"><div class="savaHeader"><h1>SAVA<span>chat</span></h1></div><div class="login"><p style="text-align:center;color:#93C5FD;margin-bottom:14px">Chat • Meet • Connect • Safe • Works Offline</p><div class="storageBar" id="storageInfo">📦 Checking phone storage...</div><h2 id="authHeading" style="text-align:center;margin:18px 0 12px">Log in</h2><input class="input" id="loginName" placeholder="Your name (for new account)" style="display:none"><input class="input" id="loginEmail" type="email" autocomplete="email" placeholder="Email address"><input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"><button class="btn" id="authSubmit" onclick="submitAuth()">Log In</button><button class="btn purple" id="authToggle" onclick="toggleAuthMode()">Create a new account</button><p style="font-size:12px;line-height:1.5;color:#93C5FD;margin-top:12px">Sign in or create an account with your real email and password. Accounts are managed securely by Supabase.</p><button class="btn gray" onclick="requestStorage()">📦 Allow Phone Storage - Instant Offline</button><button class="btn gray" onclick="installApp()">📲 Install App to Home Screen</button></div></div>
+<div id="screen-home" class="hidden" style="display:flex;flex-direction:column;flex:1"><div class="savaHeader"><h1>SAVA<span>chat</span></h1></div><div><span class="section">Recents</span></div><div class="recents" id="recents"></div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 15px;gap:10px"><span class="section" style="margin:0">Chats</span><div class="searchPill" style="flex:1;max-width:230px"><input id="searchBox" type="search" placeholder="Find more" aria-label="Find more users" oninput="handleFindMoreInput()"><button class="searchIconBtn" type="button" onclick="toggleSearch()" aria-label="Focus search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div></div><div id="findMoreResults" class="findMoreResults hidden" aria-live="polite"></div><div class="chatList scrollPad" id="chatList"></div><div class="bottom"><div class="nav active">Home</div><div class="nav" onclick="show('status')">Updates</div><div class="nav" onclick="show('profile')">Settings</div></div></div>
+<div id="globalMeetBtn" class="meetBtn" onclick="show('meet')"><span style="font-size:22px">📹</span><span style="font-size:11px">meet</span></div><div id="globalAddBtn" class="fab" style="display:none;background:#075E54" onclick="updatesTab==='shorts'?openUploadShort():openAddStatus('photo')">＋</div><div id="globalAddLabel" class="fab-label" style="display:none">＋ Add Status / Short</div>
+<div id="screen-chat" class="hidden" style="display:flex;flex-direction:column;flex:1"><div class="chatHead"><button onclick="show('home')">←</button><div class="headAvatar" id="chatAvatar" onclick="openDP(currentChat)">J</div><div style="flex:1" onclick="openDP(currentChat)"><b id="chatName">JoJo</b><br><small style="color:#BFDBFE">Online • Tap DP</small></div><button onclick="openCall('voice')">📞</button><button onclick="openCall('video')">📹</button></div><div class="enc">🔒 Encrypted • Saved on phone - works offline</div><div class="msgs" id="msgs"></div><div id="typing" style="padding:0 15px;color:#93C5FD;display:none">Typing...</div><div id="stickerPanel" class="stickerPanel hidden"><div style="display:flex;justify-content:space-between;padding:8px 12px"><b>🩷 Stickers</b><button onclick="toggleStickerPanel()" style="border:none;background:none;font-size:20px;color:#fff">✕</button></div><div class="stickerTabs"><div class="on" onclick="setStickerTab('recent',this)">🕒 Recent</div><div onclick="setStickerTab('love',this)">❤️ Love</div><div onclick="setStickerTab('funny',this)">😂 Funny</div><div onclick="setStickerTab('animals',this)">🐶 Animals</div><div onclick="setStickerTab('football',this)">⚽ Football</div><div onclick="setStickerTab('party',this)">🎉 Party</div><div onclick="setStickerTab('emoji',this)">😀 Emoji</div></div><div id="stickerGrid" class="stickerGrid"></div></div><div class="inputRow"><button class="iconBtn" onclick="toggleStickerPanel('emoji')">😀</button><button class="iconBtn" onclick="toggleStickerPanel('love')">🩷</button><button class="iconBtn" onclick="sendMsg('image','My photo.jpg')">📷</button><button class="iconBtn" onclick="sendMsg('voice','Voice')">🎤</button><input id="chatInput" placeholder="Type a message - saved offline" onkeydown="if(event.key==='Enter')sendMsg()"><button class="sendBtn" onclick="sendMsg()">➤</button><button class="iconBtn" onclick="reportUser()">🚩</button></div></div>
+<div id="screen-meet" class="hidden" style="display:flex;flex-direction:column;flex:1"><div class="savaHeader"><h1>SAVA<span>chat</span></h1></div><div class="chatHead"><button onclick="show('home')">←</button><b>🎲 Meet New Friend</b></div><div class="meet"><h2 style="text-align:center">Meet New Friend</h2><p style="text-align:center;color:#93C5FD">Coins: <span class="coinLabel">100</span> <span class="vipLabel"></span></p><div class="chips" style="justify-content:center"><div class="chip on" onclick="setFilter(this,'gender','All')">All</div><div class="chip" onclick="setFilter(this,'gender','Male')">Male</div><div class="chip" onclick="setFilter(this,'gender','Female')">Female</div></div><div class="chips" style="justify-content:center"><div class="chip on" id="modeChat" onclick="setMode('chat')">💬 Random Chat</div><div class="chip" id="modeVideo" onclick="setMode('video')">📹 Random Video</div></div><div class="card" id="strangerCard" onclick="openDP(currentStrangerName||'David')"></div><div class="actions"><button style="background:#FF3B30" onclick="reportStranger()">🚩 Report</button><button style="background:#FF2E88" onclick="chatStranger()">💬 Chat</button><button style="background:#7C3AED" onclick="nextStranger()">Next ➡️</button></div><button class="btn purple" onclick="show('vip')">👑 Go VIP</button></div></div>
+<div id="screen-call" class="hidden" style="display:flex;flex-direction:column;flex:1"><div class="call"><div class="callAvatar" id="callAvatar" onclick="openDP(currentChat)">J</div><h2 id="callName" style="margin-top:15px">JoJo</h2><p id="callType" style="color:#25D366">📞 Voice Call</p><p id="callStatusText" style="color:#93C5FD;margin-top:8px">Starting call…</p><div class="callVideoStage"><video id="remoteCallVideo" autoplay playsinline></video><video id="localCallVideo" class="callLocalVideo" autoplay muted playsinline></video></div><div class="callControls"><button id="muteCallBtn" onclick="toggleCallMute()">🎤 Mute</button><button id="cameraCallBtn" onclick="toggleCallCamera()">📷 Camera off</button><button class="endCall" onclick="endSavaCall()">End call</button></div></div></div><div id="incomingCallModal" class="incomingCallBox hidden"><div class="incomingCallCard"><div style="font-size:42px">📲</div><h2 id="incomingCallName">Incoming call</h2><p id="incomingCallKind" style="color:#93C5FD;margin:10px 0 18px">Voice call</p><button class="accept" onclick="acceptSavaCall()">Accept</button><button class="decline" onclick="declineSavaCall()">Decline</button></div></div>
+<div id="screen-status" class="hidden" style="display:flex;flex-direction:column;flex:1"><div class="savaHeader"><h1>SAVA<span>chat</span></h1></div><div class="chatHead"><button onclick="show('home')">←</button><b>🔔 Updates</b></div><div class="updatesTabs"><div id="tabStatusBtn" class="on" onclick="switchUpdatesTab('status')">📸 Status</div><div id="tabShortsBtn" onclick="switchUpdatesTab('shorts')">🎬 Shorts</div><div id="tabChannelsBtn" onclick="switchUpdatesTab('channels')">📢 Channels</div></div><div id="updatesStatusTab" style="flex:1;overflow-y:auto;padding:0 15px 15px" class="scrollPad"><div><span class="section" style="margin-left:0">My Status</span></div><div class="chatRow"><div class="statusCircle" onclick="openDP('me',event)"><div class="statusInner" id="myStatusDP">+</div></div><div style="flex:1" onclick="openAddStatus('photo')"><b>My Status</b><p id="myStatusText" style="color:#93C5FD;font-size:13px">Tap to add photo / video status</p></div><div class="circleCheck"></div></div><div style="display:flex;gap:8px;margin:10px 0"><button class="btn" style="margin:0;padding:11px;flex:1" onclick="openAddStatus('photo')">📷 Photo</button><button class="btn purple" style="margin:0;padding:11px;flex:1" onclick="openAddStatus('video')">🎥 Video</button><button class="btn orange" style="margin:0;padding:11px;flex:1" onclick="openAddStatus('text')">✍️ Text</button></div><div id="myStatusList"></div><div><span class="section" style="margin-left:0">Recent Updates</span></div><div id="statusList"></div><div style="height:90px"></div></div><div id="updatesShortsTab" class="hidden" style="flex:1;overflow-y:auto;padding:0 15px 15px" class="scrollPad"><div style="display:flex;gap:8px;margin:10px 0"><button class="btn" style="margin:0;flex:1" onclick="openUploadShort()">🎬 Upload Short</button><button class="btn purple" style="margin:0;flex:1" onclick="switchShortsFilter('foryou')">For You</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="shortsCategories"><div class="chip on" onclick="filterShorts('All',this)">All</div><div class="chip" onclick="filterShorts('Football',this)">⚽ Football</div><div class="chip" onclick="filterShorts('Music',this)">🎵 Music</div><div class="chip" onclick="filterShorts('Dance',this)">💃 Dance</div><div class="chip" onclick="filterShorts('Funny',this)">😂 Funny</div><div class="chip" onclick="filterShorts('Gaming',this)">🎮 Gaming</div></div><div id="shortsList"></div><div style="height:90px"></div></div><div id="updatesChannelsTab" class="hidden" style="flex:1;overflow-y:auto;padding:0 15px 100px"><div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0"><div><b style="font-size:20px">Channels</b><p style="color:#93C5FD;font-size:13px;margin-top:4px">Follow updates from people and communities</p></div><button class="btn" style="width:auto;margin:0;padding:10px 14px" onclick="createChannel()">＋ Create</button></div><div class="searchPill" style="margin-bottom:12px"><input id="channelSearch" placeholder="Search channels" oninput="renderChannels()"></div><div id="channelList"></div><div id="channelFeed" class="hidden" style="margin-top:12px"><button class="btn gray" style="width:auto;margin:0 0 10px" onclick="closeChannelFeed()">← All channels</button><div id="channelFeedHead" class="cardBox"></div><div id="channelPostComposer" class="cardBox"><textarea id="channelPostText" class="input" placeholder="Write an update for this channel..." style="min-height:90px;resize:vertical"></textarea><button class="btn" onclick="publishChannelPost()">Post update</button></div><div id="channelPosts"></div></div><div style="height:30px"></div></div><div class="bottom"><div class="nav" onclick="show('home')">Home</div><div class="nav active">Updates</div><div class="nav" onclick="show('profile')">Settings</div></div></div>
+<div id="uploadShortModal" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:99;display:flex;align-items:flex-end;justify-content:center"><div style="background:#0F1B3D;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:20px"><div style="display:flex;justify-content:space-between"><h3>🎬 Upload Short</h3><button onclick="closeUploadShort()" style="border:none;background:none;font-size:20px;color:#fff">✕</button></div><div class="uploadBox" onclick="document.getElementById('shortVideoInput').click()"><div style="font-size:40px">🎬</div><b>Tap to pick a video</b><div id="shortVideoPreview"></div></div><input type="file" id="shortVideoInput" accept="video/*" style="display:none" onchange="previewShortVideo(this)"><input class="input" id="shortTitle" placeholder="Title..."><input class="input" id="shortCaption" placeholder="Caption..."><select class="input" id="shortCategory"><option>Football</option><option>Music</option><option>Dance</option><option>Funny</option><option>Gaming</option></select><button class="btn" onclick="postShort()">Post Short 🎬✅</button><button class="btn gray" onclick="closeUploadShort()">Cancel</button></div></div>
+<div id="shortViewer" class="shortViewer hidden"><div style="display:flex;justify-content:space-between;padding:12px"><button onclick="closeShortViewer()" style="background:rgba(0,0,0,.5);border:none;color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%">✕</button><b>🎬 Shorts</b><button onclick="openUploadShort()" style="background:#FF2E88;border:none;color:#fff;padding:8px 12px;border-radius:20px">＋ Upload</button></div><div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden" id="shortPlayerArea" ondblclick="doubleTapShortLike(event)"></div><div style="padding:0 12px 8px"><div style="display:flex;gap:10px;align-items:center"><div id="shortPlayerAvatar" style="width:40px;height:40px;border-radius:50%;background:#FF2E88;display:flex;align-items:center;justify-content:center;font-weight:900" onclick="openDPFromShort()">J</div><div style="flex:1"><b id="shortPlayerName">JoJo</b> <button id="shortFollowBtn" onclick="toggleFollowShort()" style="background:#fff;border:none;padding:4px 10px;border-radius:12px;font-weight:700">+ Follow</button><br><small id="shortPlayerTitle" style="color:#ddd">Title</small></div></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span id="shortPlayerStats" style="font-size:13px;color:#ddd">Stats</span><span id="shortPlayerIndex" style="font-size:13px;color:#aaa">1 / 4</span></div></div><div style="display:flex;gap:8px;padding:0 12px 10px"><button class="likeBtn" id="shortLikeBtn" style="flex:1;justify-content:center" onclick="toggleShortLike()">🤍 Like</button><button class="likeBtn" style="flex:1;justify-content:center" onclick="openShortComments()">💬 Comment</button><button class="likeBtn" style="flex:1;justify-content:center" onclick="shareShort()">↗️ Share</button></div><div style="display:flex;gap:10px;padding:0 12px 16px"><button class="btn gray" style="flex:1;margin:0" onclick="prevShort()">⬆️ Prev</button><button class="btn" style="flex:1;margin:0" onclick="nextShort()">Next ⬇️</button></div></div>
+<div id="shortCommentSheet" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:160;display:flex;align-items:flex-end;justify-content:center"><div class="commentSheet" style="width:100%;max-width:420px"><div style="display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid #334155"><h3>💬 Short Comments (<span id="shortCommentTotal">0</span>)</h3><button onclick="closeShortComments()" style="border:none;background:none;font-size:20px;color:#fff">✕</button></div><div id="shortCommentList" style="flex:1;overflow-y:auto;padding:0 14px;min-height:200px"></div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #334155"><input id="shortCommentInput" placeholder="Add a comment..." style="flex:1;padding:11px;border:1px solid #38BDF8;border-radius:20px;outline:none;background:#0A1128;color:#fff" onkeydown="if(event.key==='Enter')postShortComment()"><button onclick="postShortComment()" style="background:#FF2E88;color:#fff;border:none;width:40px;height:40px;border-radius:50%">➤</button></div></div></div>
+<div id="addStatusModal" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:99;display:flex;align-items:flex-end;justify-content:center"><div style="background:#0F1B3D;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:20px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between"><h3 id="addStatusTitle">New Photo Status</h3><button onclick="closeAddStatus()" style="border:none;background:none;font-size:20px;color:#fff">✕</button></div><div class="typeTabs"><div id="tabPhoto" onclick="switchStatusType('photo')">📷 Photo</div><div id="tabVideo" onclick="switchStatusType('video')">🎥 Video</div><div id="tabText" onclick="switchStatusType('text')">✍️ Text</div><div id="tabSticker" onclick="switchStatusType('sticker')">🩷 Sticker</div></div><div id="photoArea"><div class="uploadBox" onclick="document.getElementById('photoInput').click()"><div style="font-size:36px">📷</div><b>Tap to pick a photo</b><div id="photoPreview"></div></div><input type="file" id="photoInput" accept="image/*" style="display:none" onchange="previewPhoto(this)"></div><div id="videoArea" class="hidden"><div class="uploadBox" onclick="document.getElementById('videoInput').click()"><div style="font-size:36px">🎥</div><b>Tap to pick a video</b><div id="videoPreview"></div></div><input type="file" id="videoInput" accept="video/*" style="display:none" onchange="previewVideo(this)"></div><div id="textArea" class="hidden"><textarea class="input" id="newStatusText" placeholder="What's on your mind?" style="height:100px;font-size:18px;text-align:center"></textarea><b>Background:</b><div class="filterRow"><div class="filterBtn on" data-bg="#FF2E88" onclick="pickBg(this)">🩷 Pink</div><div class="filterBtn" data-bg="#7C3AED" onclick="pickBg(this)">🟣 Purple</div><div class="filterBtn" data-bg="#FF3B30" onclick="pickBg(this)">🔴 Red</div><div class="filterBtn" data-bg="#FF9500" onclick="pickBg(this)">🟠 Orange</div><div class="filterBtn" data-bg="#000" onclick="pickBg(this)">⚫ Black</div></div><div id="textPreview" style="background:#FF2E88;padding:20px;border-radius:12px;text-align:center;font-size:18px;min-height:80px;display:flex;align-items:center;justify-content:center">Your text preview...</div></div><div id="stickerArea" class="hidden"><b>Pick a sticker:</b><div id="statusStickerGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0"></div><div id="statusStickerPreview" style="text-align:center;font-size:80px;min-height:100px;display:flex;align-items:center;justify-content:center;background:#1E293B;border-radius:12px">🩷 Pick one</div></div><input class="input" id="statusCaption" placeholder="Add a caption..." style="margin-top:12px"><button class="btn" onclick="postStatus()">Post Status ✅</button><button class="btn gray" onclick="closeAddStatus()">Cancel</button></div></div>
+<div id="viewStatus" class="hidden"><div class="statusView"><div class="progress"><div id="statusProgress"></div></div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 12px"><div style="display:flex;gap:8px;align-items:center"><div id="viewStatusAvatar" style="width:36px;height:36px;border-radius:50%;background:#FF2E88;display:flex;align-items:center;justify-content:center;font-weight:900" onclick="openDPFromStatus()">J</div><div><b id="viewStatusName">JoJo</b><br><small id="viewStatusTime" style="color:#aaa">2 hours ago</small></div></div><button onclick="closeViewStatus()" style="background:none;border:none;color:#fff;font-size:24px">✕</button></div><div class="statusMedia" id="statusMedia" ondblclick="doubleTapLike(event)"></div><div id="viewCaption" style="text-align:center;padding:0 20px 6px;color:#eee"></div><div style="text-align:center"><span class="likeCount" id="viewLikeCount">❤️ 0 likes</span> <span class="likeCount" onclick="openComments()">💬 <span id="viewCommentCount">0</span> comments</span></div><div class="reactionRow"><button onclick="reactStatus('❤️',this)">❤️</button><button onclick="reactStatus('😂',this)">😂</button><button onclick="reactStatus('🔥',this)">🔥</button><button onclick="reactStatus('😮',this)">😮</button><button onclick="reactStatus('😢',this)">😢</button><button onclick="reactStatus('👍',this)">👍</button></div><div style="display:flex;gap:8px;padding:0 12px 10px"><button class="likeBtn" id="likeBtn" style="flex:1;justify-content:center" onclick="toggleLike()">🤍 Like</button><button class="likeBtn" style="flex:1;justify-content:center" onclick="openComments()">💬 Comment</button></div><div style="display:flex;gap:10px;padding:0 12px 16px"><button class="btn" style="flex:1;margin:0" onclick="replyToStatus()">💬 Reply</button><button class="btn purple" style="flex:1;margin:0" onclick="nextStatus()">Next ➡️</button><button class="btn red" style="flex:1;margin:0;display:none" id="deleteStatusBtn" onclick="deleteCurrentStatus()">🗑️</button></div></div></div>
+<div id="commentSheet" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:100;display:flex;align-items:flex-end;justify-content:center"><div class="commentSheet" style="width:100%;max-width:420px"><div style="display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid #334155"><h3>💬 Comments (<span id="commentTotal">0</span>)</h3><button onclick="closeComments()" style="border:none;background:none;font-size:20px;color:#fff">✕</button></div><div id="commentList" style="flex:1;overflow-y:auto;padding:0 14px;min-height:200px"></div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #334155"><input id="commentInput" placeholder="Add a comment..." style="flex:1;padding:11px;border:1px solid #38BDF8;border-radius:20px;outline:none;background:#0A1128;color:#fff" onkeydown="if(event.key==='Enter')postComment()"><button onclick="postComment()" style="background:#FF2E88;color:#fff;border:none;width:40px;height:40px;border-radius:50%">➤</button></div></div></div>
+<div id="dpViewer" class="dpViewer hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px"><div style="display:flex;gap:10px;align-items:center"><div id="dpViewerSmall" style="width:40px;height:40px;border-radius:50%;background:#FF2E88;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden">J</div><div><b id="dpViewerName">JoJo</b><br><small id="dpViewerInfo" style="color:#aaa">Online</small></div></div><button onclick="closeDP()" style="background:rgba(255,255,255,.2);border:none;color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%">✕</button></div><div style="flex:1;display:flex;align-items:center;justify-content:center;padding:15px" onclick="closeDP()"><div class="dpAvatarBig" id="dpViewerBig">J</div></div><p style="text-align:center;color:#aaa;padding:0 20px" id="dpViewerBio">Hey there!</p><div style="display:flex;gap:10px;padding:16px"><button class="btn" style="flex:1;margin:0" onclick="messageFromDP()">💬 Message</button><button class="btn purple" style="flex:1;margin:0" onclick="callFromDP()">📞 Call</button><button class="btn orange" style="flex:1;margin:0;display:none" id="changeDPBtn" onclick="changeDP()">✏️ Change DP</button></div><input type="file" id="dpFileInput" accept="image/*" style="display:none" onchange="uploadDP(this)"></div>
+<div id="screen-profile" class="hidden settingsScreen" style="display:flex;flex-direction:column;flex:1;min-height:0">
+<div class="savaHeader"><h1>SAVA<span>chat</span></h1></div>
+<div class="chatHead"><button onclick="show('home')">←</button><b>⚙️ Settings</b></div>
+<div class="settingsScroll" style="padding:6px 15px 24px">
+  <div class="cardBox" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 0 12px;padding:14px 16px 18px">
+    <div class="profileAvatar" id="profileAvatar" onclick="document.getElementById('avatarInput').click()" style="width:150px;height:150px;font-size:56px;margin:0 auto;cursor:pointer;flex-shrink:0">M</div>
+    <div style="min-width:0"><b id="profileName">My profile</b><p class="settingsInfo" id="profileInfo" style="font-size:13px;margin-top:5px">Profile picture</p><button class="btn purple" style="width:auto;margin:6px 0 0;padding:8px 12px" onclick="document.getElementById('avatarInput').click()">Change DP</button></div>
+    <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="previewAvatar(this)">
+  </div>
+  <div class="cardBox" style="margin:0 0 12px"><b>📧 Email</b><p id="settingsEmail" class="settingsInfo" style="overflow-wrap:anywhere;margin:7px 0"></p><button class="btn" style="margin:0" onclick="changeAccountEmail()">Change email</button></div>
+  <div class="cardBox" style="margin:0 0 12px"><b>🔒 Login password</b><p class="settingsInfo" style="margin:7px 0">Update your account password.</p><button class="btn" style="margin:0" onclick="changeAccountPassword()">Change password</button></div>
+  <div class="cardBox" style="margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><b>🎨 Theme</b><p class="settingsInfo" style="margin-top:5px">Choose dark or light appearance.</p></div><button class="btn purple" id="themeButton" style="width:auto;margin:0;padding:10px 14px" onclick="toggleTheme()">Dark</button></div>
+  <div class="cardBox" style="margin:0 0 12px">
+    <b>🔄 Change account</b>
+    <p class="settingsInfo" style="margin:7px 0">Sign out of this account and log in with a different SAVAchat account.</p>
+    <button class="btn purple" style="margin:0" onclick="changeAccount()">Change Account</button>
+  </div>
+  <button class="btn red" style="margin:0" onclick="logout()">Log Out</button>
+</div>
+<div class="bottom"><div class="nav" onclick="show('home')">Home</div><div class="nav" onclick="show('status')">Updates</div><div class="nav active">Settings</div></div>
+</div>
+<div id="editModal" class="hidden" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:99;display:flex;align-items:flex-end;justify-content:center"><div style="background:#0F1B3D;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:20px"><div style="display:flex;justify-content:space-between"><h3>Edit Profile</h3><button onclick="closeEdit()" style="border:none;background:none;font-size:20px;color:#fff">✕</button></div><input class="input" id="editNameInput" placeholder="Your Name"><input class="input" id="editPhoneInput" placeholder="Phone +256..."><textarea class="input" id="editBioInput" placeholder="Your Bio..."></textarea><button class="btn" onclick="saveProfile()">Save Changes ✅</button><button class="btn gray" onclick="closeEdit()">Cancel</button></div></div>
+<div id="screen-vip" class="hidden" style="display:flex;flex-direction:column;flex:1"><div class="savaHeader"><h1>SAVA<span>chat</span></h1></div><div class="chatHead"><button onclick="show('home')">←</button><b>👑 VIP</b></div><div style="padding:20px;flex:1;overflow-y:auto"><h2 style="text-align:center">👑 SAVAchat VIP</h2><p style="text-align:center;margin:10px 0">Your Coins: <span class="coinLabel">100</span> <span class="vipLabel"></span></p><div class="cardBox"><b>🎬 Watch Ad</b><p>+20 Coins • Free</p><button class="btn orange" onclick="watchAd()">Watch Ad +20</button></div><div class="cardBox"><b>🪙 Buy 100 Coins</b><p>$0.99</p><button class="btn" onclick="buyCoins()">Buy $0.99</button></div><div class="cardBox" style="background:#1E3A8A"><b>👑 VIP - $4.99 / month</b><p>✅ Unlimited Meet Next<br>✅ No Ads<br>✅ VIP Badge</p><button class="btn purple" onclick="buyVIP()">Go VIP $4.99</button></div></div></div>
+<div id="screen-group" class="hidden" style="display:flex;flex-direction:column;flex:1"><div class="savaHeader"><h1>SAVA<span>chat</span></h1></div><div class="chatHead"><button onclick="show('home')">←</button><b>New Group</b></div><div style="padding:20px"><input class="input" id="groupName" placeholder="Group Name e.g PREMIER S"><b>Pick Members:</b><div id="groupMembers" style="margin-top:10px"></div><button class="btn" onclick="createGroup()">Create Group 👥</button></div></div>
+</div>
+<div id="savaToastHost" aria-live="polite" aria-atomic="false"></div>
+<!-- Supabase SDK is loaded on demand from alternate CDNs; local HTML files may block remote scripts. -->
+<script>
+const SUPABASE_URL = "https://usvbzdrqaxniixeydgpx.supabase.co";
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzdmJ6ZHJxYXhuaWl4ZXlkZ3B4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMTYxNjUsImV4cCI6MjExMTc5MjE2NX0.6I1BhDVw1Pw_vC8uQTMYob-N6pK-dnrexdxH43ak3Zc';
+let supabase = null;
+let supabaseLoadPromise = null;
+function ensureSupabase(){
+  if(supabase?.auth)return Promise.resolve(supabase);
+  if(supabaseLoadPromise)return supabaseLoadPromise;
+
+  supabaseLoadPromise=(async()=>{
+    // Load Supabase as an ES module. This avoids relying on a CDN-created
+    // window.supabase global, which may be absent in some Chrome/local-file setups.
+    const sources=[
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm',
+      'https://esm.sh/@supabase/supabase-js@2'
+    ];
+    let lastError='The Supabase SDK could not be initialized.';
+    for(const src of sources){
+      try{
+        const sdk=await import(src);
+        const createClient=sdk.createClient || sdk.default?.createClient;
+        if(typeof createClient!=='function'){
+          throw new Error('The downloaded SDK did not provide createClient.');
+        }
+        supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+          auth:{
+            autoRefreshToken:true,
+            persistSession:true,
+            detectSessionInUrl:true,
+            storage:window.localStorage,
+            storageKey:'sb-usvbzdrqaxniixeydgpx-auth-token'
+          }
+        });
+        // Keep a recovery copy of the Supabase session on this device. This stores
+        // session tokens only (never the user's password) and helps local HTML
+        // launches recover if Chrome's embedded-file storage is inconsistent.
+        if(!window.savaAuthPersistenceListener){
+          window.savaAuthPersistenceListener=true;
+          supabase.auth.onAuthStateChange((event,session)=>{
+            try{
+              if(session?.access_token&&session?.refresh_token){
+                localStorage.setItem('savachat_session_backup_v1',JSON.stringify({
+                  access_token:session.access_token,
+                  refresh_token:session.refresh_token
+                }));
+              }else if(event==='SIGNED_OUT'){
+                localStorage.removeItem('savachat_session_backup_v1');
+              }
+            }catch(storageError){console.warn('Could not update saved login:',storageError)}
+          });
+        }
+        return supabase;
+      }catch(e){
+        lastError=e?.message || 'CDN request failed';
+      }
+    }
+    throw new Error('Cannot load Supabase. Check your internet connection, then reload the app. If you opened this HTML directly from Downloads, try opening it while connected to the internet. Details: '+lastError);
+  })();
+
+  // Clear the cached promise after a failure so a later retry can work.
+  supabaseLoadPromise=supabaseLoadPromise.catch(error=>{
+    supabaseLoadPromise=null;
+    throw error;
+  });
+  return supabaseLoadPromise;
+}
+</script>
+<script>
+// Show app notices as small on-screen popups instead of blocking browser alerts.
+(function(){
+  const originalAlert=window.alert;
+  window.savaNotify=function(message,icon='🔔',duration=3200){
+    const host=document.getElementById('savaToastHost');
+    if(!host){originalAlert(message);return;}
+    const messageText=String(message);
+    if(Array.from(host.children).some(item=>item.dataset.message===messageText))return;
+    const toast=document.createElement('div');toast.className='savaToast';toast.dataset.message=messageText;
+    const mark=document.createElement('span');mark.className='savaToastIcon';mark.textContent=icon;
+    const text=document.createElement('span');text.textContent=String(message);
+    toast.append(mark,text);host.appendChild(toast);
+    const remove=()=>{if(!toast.isConnected)return;toast.classList.add('out');setTimeout(()=>toast.remove(),220)};
+    const timer=setTimeout(remove,duration);toast.addEventListener('click',()=>{clearTimeout(timer);remove()});
+    while(host.children.length>3)host.firstElementChild.remove();
+  };
+  window.alert=function(message){window.savaNotify(message,'🔔');};
+})();
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+async function requestStorage(){try{if(navigator.storage&&navigator.storage.persist){let p=await navigator.storage.persist();alert(p?'✅ Phone Storage Allowed! App will open instantly offline.':'⚠️ Tap Allow if asked. Still works offline.')}if('serviceWorker' in navigator){try{await navigator.serviceWorker.register('sw.js')}catch(e){}}updateStorageUI()}catch(e){alert(e.message)}}
+async function updateStorageUI(){try{if(navigator.storage&&navigator.storage.estimate){let est=await navigator.storage.estimate();let u=((est.usage||0)/1024/1024).toFixed(1);let q=((est.quota||0)/1024/1024).toFixed(0);let t=`📦 ${u} MB / ${q} MB • ${navigator.onLine?'🟢 Online':'📴 Offline - Saved chats'}`;let a=document.getElementById('storageInfo');if(a)a.innerHTML=t;let b=document.getElementById('storageInfoHome');if(b)b.innerHTML=t+` • <span style="color:#FF2E88;cursor:pointer" onclick="installApp()">📲 Install</span>`;let c=document.getElementById('storageDetail');if(c)c.innerHTML=`📦 ${u} MB used / ${q} MB available<br>✅ Chats, DP, Shorts saved on phone`;let d=document.getElementById('offlineDetail');if(d)d.innerHTML=navigator.onLine?'🟢 Online - Will sync':'📴 Offline - Showing saved chats';let o=document.getElementById('offlineStatusHome');if(o)o.textContent=navigator.onLine?'🟢 Online':'📴 Offline'}}catch(e){}}
+function updateOfflineUI(){let bar=document.getElementById('offlineBar');if(!bar)return;if(!navigator.onLine){bar.textContent='📴 Offline - Showing saved chats from phone storage';bar.className='offlineBar offline'}else{bar.textContent='🟢 Online - Synced';bar.className='offlineBar online';setTimeout(()=>bar.className='offlineBar',3000)}updateStorageUI()}
+window.addEventListener('online',updateOfflineUI);window.addEventListener('offline',updateOfflineUI);
+async function installApp(){if(deferredPrompt){deferredPrompt.prompt();let ch=await deferredPrompt.userChoice;if(ch.outcome==='accepted')alert('✅ Installed! Open from Home Screen - opens instantly offline.');deferredPrompt=null}else alert('📲 Android Chrome: Tap ⋮ → Add to Home screen → Install\nThen open from Home Screen. Must use https/hosting, not file:// for install prompt.')}
+window.addEventListener('load',()=>{updateOfflineUI();updateStorageUI();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(()=>updateStorageUI());if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})});
+function getDefault(){return{myName:'',phone:'',bio:"Hey there! I'm using SAVAchat 👋",gender:'',country:'',interests:[],avatar:'',coins:0,isVIP:false,recentStickers:['❤️','😂','🔥'],chats:[],messages:{},reports:{},muted:[],blocked:[],myStatuses:[],statuses:[],shorts:[],myShorts:[],offlineQueue:[]}}
+let state;try{let s=localStorage.getItem('savachat_dark_v1');state=s?JSON.parse(s):getDefault();if(!state||!state.chats)state=getDefault()}catch(e){state=getDefault()}
+// Remove built-in demo profiles and sample conversations; only real Supabase users should appear.
+(function(){const demo=new Set(['JoJo','Coach','Lepsy','Mudibo','PREMIER COOL Girls','EFL','Amina','David']);try{state.chats=(state.chats||[]).filter(c=>!demo.has(c.name));state.messages=state.messages||{};demo.forEach(n=>delete state.messages[n]);state.statuses=(state.statuses||[]).filter(x=>!demo.has(x.name));state.shorts=(state.shorts||[]).filter(x=>!demo.has(x.user));}catch(e){}})();
+const STICKERS={love:[{e:'❤️',n:'Love'},{e:'💖',n:'Heart'},{e:'🥰',n:'In Love'}],funny:[{e:'😂',n:'Laugh'},{e:'🤣',n:'ROFL'}],animals:[{e:'🐶',n:'Dog'},{e:'🐱',n:'Cat'}],football:[{e:'⚽',n:'Football'},{e:'🏆',n:'Trophy'}],party:[{e:'🎉',n:'Party'}],emoji:[{e:'😀',n:'Smile'},{e:'😊',n:'Blush'},{e:'👍',n:'Like'}]};
+let currentChat='JoJo',currentStatus=null,currentStatusList=[],currentStatusIndex=0,statusTimer=null,currentStrangerName='David',currentDPName='JoJo',updatesTab='status',shortsFilter='All',shortsMode='foryou',currentShortIndex=0,pendingShortMedia='',statusType='photo',pendingMedia='',pendingBg='#FF2E88',pendingSticker='',stickerTab='recent';
+let strangers=[];let sIndex=0,filter={gender:'All',country:'All'},mode='chat';
+function save(){try{localStorage.setItem('savachat_dark_v1',JSON.stringify(state))}catch(e){}try{updateUI();updateStorageUI()}catch(e){}}
+function updateFloatingButtons(screen){let m=document.getElementById('globalMeetBtn'),a=document.getElementById('globalAddBtn'),al=document.getElementById('globalAddLabel'),e=document.getElementById('globalEditBtn');if(m)m.style.display='none';if(a)a.style.display='none';if(al)al.style.display='none';if(e)e.style.display='none';if(screen==='home'){if(m)m.style.display='flex'}else if(screen==='status'){if(a){a.style.display='flex';a.textContent=updatesTab==='shorts'?'🎬':'＋'}if(al){al.style.display='block';al.textContent=updatesTab==='shorts'?'🎬 Upload Short':'＋ Add Status'}}else if(screen==='profile'){if(e)e.style.display='flex'}}
+let authMode='login';
+function toggleAuthMode(){authMode=authMode==='login'?'signup':'login';let signup=authMode==='signup';document.getElementById('authHeading').textContent=signup?'Create account':'Log in';document.getElementById('loginName').style.display=signup?'block':'none';document.getElementById('loginName').required=signup;document.getElementById('loginPassword').autocomplete=signup?'new-password':'current-password';document.getElementById('authSubmit').textContent=signup?'Create Account':'Log In';document.getElementById('authToggle').textContent=signup?'I already have an account':'Create a new account'}
+async function submitAuth(){
+  const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password=document.getElementById('loginPassword').value;
+  const name=document.getElementById('loginName').value.trim();
+  const submit=document.getElementById('authSubmit');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Enter a valid email address.');return}
+  if(password.length<8){alert('Password must be at least 8 characters.');return}
+  if(authMode==='signup'&&!name){alert('Enter your name to create an account.');return}
+  submit.disabled=true;submit.textContent=authMode==='signup'?'Creating account…':'Logging in…';
+  try{
+    await ensureSupabase();
+    let result;
+    if(authMode==='signup'){
+      result=await supabase.auth.signUp({email,password,options:{data:{display_name:name}}});
+      if(result.error)throw result.error;
+      if(!result.data.session){
+        alert('Account created. Check your email to confirm your address, then log in.');
+        authMode='login';
+        document.getElementById('authHeading').textContent='Log in';
+        document.getElementById('loginName').style.display='none';
+        document.getElementById('loginName').required=false;
+        document.getElementById('authSubmit').textContent='Log In';
+        document.getElementById('authToggle').textContent='Create a new account';
+        return;
+      }
+    }else{
+      result=await supabase.auth.signInWithPassword({email,password});
+      if(result.error)throw result.error;
+    }
+    const user=result.data.user;
+    if(!user)throw new Error('Authentication succeeded but no user was returned. Please try again.');
+    if(result.data.session?.access_token&&result.data.session?.refresh_token){
+      try{localStorage.setItem('savachat_session_backup_v1',JSON.stringify({
+        access_token:result.data.session.access_token,
+        refresh_token:result.data.session.refresh_token
+      }))}catch(storageError){console.warn('Could not save login recovery data:',storageError)}
+    }
+    state.myName=(user.user_metadata&&user.user_metadata.display_name)||name||email.split('@')[0];
+    state.email=user.email||email;state.phone=state.phone||'';
+    try{await registerSavaCallProfile(user);await startSavaIncomingCallListener()}catch(callSetupError){console.warn('Calling setup is not complete yet:',callSetupError);savaNotify('Calls need the Supabase call setup SQL to be run first','📞',5000)}
+    localStorage.setItem('savachat_logged_in_dark','yes');
+    localStorage.setItem('savachat_dark_v1',JSON.stringify(state));
+    document.getElementById('screen-login').classList.add('hidden');
+    document.getElementById('screen-home').classList.remove('hidden');
+    const w=document.getElementById('welcomeName');if(w)w.textContent=state.myName;
+    renderHome();updateUI();updateFloatingButtons('home');
+    requestStorage();
+  }catch(e){
+    const message=e?.message||'Could not complete sign-in. Please try again.';
+    alert(message.includes('Invalid login credentials')?'Email or password is incorrect.':message);
+  }finally{
+    submit.disabled=false;
+    submit.textContent=authMode==='signup'?'Create Account':'Log In';
+  }
+}
+function forceReset(){if(confirm('Reset app?')){try{localStorage.clear()}catch(e){}location.reload()}}
+// Restore the saved Supabase session and register the user's call profile.
+async function checkAutoLogin(){
+  try{
+    await ensureSupabase();
+    let {data,error}=await supabase.auth.getSession();
+    if(error)console.warn('Could not read saved Supabase session:',error);
+    let session=data?.session||null;
+
+    // Recover the existing login if the browser did not restore the SDK's
+    // normal persisted session. No password is requested or stored.
+    if(!session){
+      try{
+        const saved=JSON.parse(localStorage.getItem('savachat_session_backup_v1')||'null');
+        if(saved?.access_token&&saved?.refresh_token){
+          const restored=await supabase.auth.setSession({
+            access_token:saved.access_token,
+            refresh_token:saved.refresh_token
+          });
+          if(!restored.error)session=restored.data?.session||null;
+          else console.warn('Saved login could not be restored:',restored.error);
+        }
+      }catch(restoreError){console.warn('Saved login recovery failed:',restoreError)}
+    }
+    if(!session){
+      // Do not erase a recovery token just because the browser is temporarily
+      // unable to reach Supabase. A real logout clears it explicitly.
+      return false;
+    }
+
+    const user=session.user;
+    state.myName=(user.user_metadata&&user.user_metadata.display_name)||user.email?.split('@')[0]||'';
+    state.email=user.email||'';
+    try{
+      await registerSavaCallProfile(user);
+      await startSavaIncomingCallListener();
+    }catch(callSetupError){
+      console.warn('Calling setup is not complete yet:',callSetupError);
+    }
+    localStorage.setItem('savachat_logged_in_dark','yes');
+    document.getElementById('screen-login').classList.add('hidden');
+    document.getElementById('screen-home').classList.remove('hidden');
+    let w=document.getElementById('welcomeName');if(w)w.textContent=state.myName;
+    renderHome();updateUI();updateFloatingButtons('home');
+    return true;
+  }catch(e){
+    console.warn('Automatic login check failed:',e);
+    return false;
+  }
+}
+function getChatByName(n){return state.chats.find(c=>c.name===n)||{name:n,color:'#FF2E88',dp:'',bio:'Hey there!'}}
+function updateUI(){try{document.querySelectorAll('.coinLabel').forEach(e=>e.textContent=state.coins);document.querySelectorAll('.vipLabel').forEach(e=>e.textContent=state.isVIP?'👑 VIP':'');let pn=document.getElementById('profileName');if(pn)pn.textContent=state.myName+(state.isVIP?' 👑':'');let pi=document.getElementById('profileInfo');if(pi)pi.textContent=`Coins: ${state.coins} • ${state.gender} • ${state.country}`;let pb=document.getElementById('profileBio');if(pb)pb.textContent=state.bio;let sn=document.getElementById('setName');if(sn)sn.textContent=state.myName;let sv=document.getElementById('setVIP');if(sv)sv.textContent=state.isVIP?'👑 VIP Active':'Free';let av=document.getElementById('profileAvatar');if(av)av.innerHTML=state.avatar?`<img src="${state.avatar}">`:state.myName[0]||'M';let myDP=document.getElementById('myStatusDP');if(myDP)myDP.innerHTML=state.avatar?`<img src="${state.avatar}">`:'+';let sb=document.getElementById('shortsBadge');if(sb)sb.textContent=state.shorts.length+state.myShorts.length}catch(e){}}
+function show(id){['login','home','chat','meet','call','status','profile','vip','group'].forEach(x=>{let el=document.getElementById('screen-'+x);if(el)el.classList.add('hidden')});let t=document.getElementById('screen-'+id);if(t)t.classList.remove('hidden');if(id==='home')renderHome();if(id==='meet')renderStranger();if(id==='status'){renderStatusPage();renderShorts()}if(id==='profile'){updateUI();const b=document.getElementById('themeButton');if(b)b.textContent=document.body.classList.contains('sava-light')?'Light':'Dark';ensureSupabase().then(client=>client.auth.getUser()).then(({data})=>{const e=document.getElementById('settingsEmail');if(e)e.textContent=data.user?.email||state.email||'Not signed in';}).catch(()=>{const e=document.getElementById('settingsEmail');if(e)e.textContent=state.email||'Not signed in';});}save();updateFloatingButtons(id)}
+function selectChip(el,g){el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');if(g==='gender')state.gender=el.textContent;if(g==='country')state.country=el.textContent}
+function toggleChip(el){el.classList.toggle('on')}function toggleDark(){alert('Dark theme is default - like your screenshot!')}function toggleDarkSwitch(){toggleDark()}function toggleSearch(){document.getElementById('searchBox').focus()}
+function openDP(name,e){if(e)e.stopPropagation();if(!name)name=currentChat;currentDPName=name;let isMe=(name==='me'||name===state.myName);let chat=isMe?null:getChatByName(name);let dn=isMe?state.myName:(chat?chat.name:name);let color=isMe?'#FF2E88':(chat?chat.color:'#FF2E88');let dp=isMe?state.avatar:(chat?chat.dp:'');let bio=isMe?state.bio:(chat?(chat.bio||'Hey there!'):'Hey there!');document.getElementById('dpViewerName').textContent=dn;document.getElementById('dpViewerInfo').textContent=isMe?'Your DP':'Online';document.getElementById('dpViewerBio').textContent=bio;document.getElementById('dpViewerSmall').innerHTML=dp?`<img src="${dp}">`:dn[0];document.getElementById('dpViewerSmall').style.background=color;document.getElementById('dpViewerBig').innerHTML=dp?`<img src="${dp}">`:dn[0];document.getElementById('dpViewerBig').style.background=color;document.getElementById('changeDPBtn').style.display=isMe?'block':'none';document.getElementById('dpViewer').classList.remove('hidden')}
+function closeDP(){document.getElementById('dpViewer').classList.add('hidden')}function messageFromDP(){closeDP();if(currentDPName==='me'||currentDPName===state.myName)show('profile');else openChat(currentDPName)}function callFromDP(){closeDP();if(currentDPName!=='me')openCall('voice',currentDPName)}function changeDP(){document.getElementById('dpFileInput').click()}function uploadDP(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{state.avatar=e.target.result;save();openDP('me')};r.readAsDataURL(f)}function previewAvatar(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{state.avatar=e.target.result;save()};r.readAsDataURL(f)}
+function renderHome(){try{document.getElementById('recents').innerHTML=`<div class="recent" onclick="renderGroup()"><div class="circle" style="border:2px dashed #7DD3FC;background:#12213D;color:#7DD3FC;font-size:30px">＋</div><small>Create group</small></div>`+state.chats.slice(0,3).map(c=>`<div class="recent" onclick="openChat('${c.name}')"><div class="circle" onclick="event.stopPropagation();openDP('${c.name}',event)">${c.dp?`<img src="${c.dp}">`:c.name[0]}<div class="online"></div></div><small>${c.name}</small></div>`).join('');renderChats()}catch(e){}}
+function renderChats(){let q=(document.getElementById('searchBox').value||'').toLowerCase();document.getElementById('chatList').innerHTML=state.chats.filter(c=>c.name.toLowerCase().includes(q)).map(c=>`<div class="chatRow"><div class="avatar" onclick="openDP('${c.name}',event)">${c.dp?`<img src="${c.dp}">`:c.isGroup?'👥':c.name[0]}</div><div style="flex:1" onclick="openChat('${c.name}')"><b style="font-size:17px">${c.name}</b><p style="color:#7DD3FC;font-size:14px">${c.last}</p></div><div class="circleCheck" onclick="openChat('${c.name}')"></div></div>`).join('')}
+let findMoreTimer=null,findMoreRequest=0;
+function handleFindMoreInput(){renderChats();findMoreRequest++;clearTimeout(findMoreTimer);const box=document.getElementById('findMoreResults');const q=(document.getElementById('searchBox')?.value||'').trim();if(!q){box.classList.add('hidden');box.innerHTML='';findMoreRequest++;return}box.classList.remove('hidden');box.innerHTML='<div class="findMoreMessage">Searching SAVAchat accounts…</div>';findMoreTimer=setTimeout(()=>searchSavaAccounts(q),350)}
+async function searchSavaAccounts(term){
+  const box=document.getElementById('findMoreResults');
+  const request=++findMoreRequest;
+  try{
+    await ensureSupabase();
+    const user=await getSavaCallUser();
+    // Keep this signed-in account's public Find More profile current.
+    await registerSavaCallProfile(user);
+    const safeTerm=String(term||'').trim().replace(/[\\%_(),]/g,'');
+    if(!safeTerm){box.innerHTML='<div class="findMoreMessage">Enter a name to search.</div>';return}
+    // Search public display names only. The Find More SQL grants access to
+    // user_id and display_name; email addresses are deliberately not queried.
+    const {data,error}=await supabase.from('sava_call_profiles')
+      .select('user_id,display_name')
+      .ilike('display_name','%'+safeTerm+'%')
+      .limit(20);
+    if(request!==findMoreRequest)return;
+    if(error)throw error;
+    const matches=(data||[])
+      .filter(u=>u.user_id!==user.id)
+      .sort((a,b)=>(a.display_name||'').localeCompare(b.display_name||''));
+    if(!matches.length){
+      box.innerHTML='<div class="findMoreMessage">No matching SAVAchat account is listed yet. The other account must open this updated app, log in successfully, and connect to the internet once. If they already did, check that both accounts use this same Supabase project and search their exact profile name.</div>';
+      return;
+    }
+    box.innerHTML='';
+    matches.forEach(u=>{
+      const row=document.createElement('div');row.className='findMoreResult';
+      const avatar=document.createElement('div');avatar.className='findMoreAvatar';avatar.textContent=(u.display_name||'S')[0].toUpperCase();
+      const meta=document.createElement('div');meta.className='findMoreMeta';
+      const name=document.createElement('b');name.textContent=u.display_name||'SAVAchat user';
+      const note=document.createElement('small');note.textContent='SAVAchat account';meta.append(name,note);
+      const action=document.createElement('span');action.textContent=state.chats.some(c=>c.peerUserId===u.user_id)?'Open':'＋';action.style.color='#FF2E88';action.style.fontWeight='900';
+      row.append(avatar,meta,action);row.addEventListener('click',()=>addSavaSearchResult(u));box.appendChild(row);
+    });
+  }catch(e){
+    if(request!==findMoreRequest)return;
+    console.error('Find More search failed:',e);
+    const detail=String(e?.message||e||'Unknown error');
+    box.innerHTML='';
+    const msg=document.createElement('div');msg.className='findMoreMessage';
+    msg.textContent='Search error: '+detail+' (Check that the SAVAchat call SQL was run in this same Supabase project.)';
+    box.appendChild(msg);
+  }
+}
+function addSavaSearchResult(user){if(!user?.user_id)return;let contact=state.chats.find(c=>c.peerUserId===user.user_id);if(!contact){let label=user.display_name||'SAVAchat user';if(state.chats.some(c=>c.name===label&&c.peerUserId!==user.user_id))label+=' · '+user.user_id.slice(0,4);contact={id:user.user_id,peerUserId:user.user_id,name:label,last:'SAVAchat account',time:'Now',color:'#FF2E88',unread:0,dp:'',bio:'',isRemoteUser:true};state.chats.unshift(contact);save()}openChat(contact.name)}
+function openChat(name){currentChat=name;let c=getChatByName(name);document.getElementById('chatName').textContent=name;let av=document.getElementById('chatAvatar');av.style.background=c.color;av.innerHTML=c.dp?`<img src="${c.dp}">`:name[0];renderMsgs();show('chat')}
+function toggleStickerPanel(tab){let p=document.getElementById('stickerPanel');if(!p.classList.contains('hidden')&&!tab){p.classList.add('hidden');return}p.classList.remove('hidden');if(tab)setStickerTab(tab,null);else renderStickers()}
+function setStickerTab(tab,el){stickerTab=tab;document.querySelectorAll('.stickerTabs div').forEach(d=>d.classList.remove('on'));if(el)el.classList.add('on');renderStickers()}
+function renderStickers(){let grid=document.getElementById('stickerGrid');if(!grid)return;if(stickerTab==='emoji'){grid.className='emojiGrid';grid.innerHTML=STICKERS.emoji.map(s=>`<div onclick="insertEmoji('${s.e}')">${s.e}</div>`).join('');return}grid.className='stickerGrid';let list=stickerTab==='recent'?state.recentStickers.map(e=>({e,n:'Recent'})):(STICKERS[stickerTab]||STICKERS.love);grid.innerHTML=list.map(s=>`<div class="stickerItem" onclick="sendSticker('${s.e}')">${s.e}<small>${s.n}</small></div>`).join('')}
+function insertEmoji(e){document.getElementById('chatInput').value+=e}
+function sendSticker(emoji){if(!state.recentStickers.includes(emoji)){state.recentStickers.unshift(emoji);state.recentStickers=state.recentStickers.slice(0,12)}if(!state.messages[currentChat])state.messages[currentChat]=[];state.messages[currentChat].push({text:emoji,me:true,type:'sticker'});document.getElementById('stickerPanel').classList.add('hidden');renderMsgs();save()}
+function renderMsgs(){let arr=state.messages[currentChat]||[];let el=document.getElementById('msgs');el.innerHTML=arr.map(m=>m.type==='sticker'?`<div class="bubble sticker ${m.me?'me':'them'}">${m.text}</div>`:`<div class="bubble ${m.me?'me':'them'}">${m.text}</div>`).join('');el.scrollTop=el.scrollHeight}
+function sendMsg(type='text',content){let inp=document.getElementById('chatInput');let text=content||inp.value.trim();if(!text)return;if(!state.messages[currentChat])state.messages[currentChat]=[];state.messages[currentChat].push({text,me:true,type});let chat=state.chats.find(c=>c.name===currentChat);if(chat)chat.last=text;inp.value='';renderMsgs();save();if(!navigator.onLine){if(!state.offlineQueue)state.offlineQueue=[];state.offlineQueue.push({chat:currentChat,text});save();alert('📴 Offline - Message saved on phone, will send when back online')}}
+function reportUser(){let n=currentChat;state.reports[n]=(state.reports[n]||0)+1;if(state.reports[n]>=3){alert(n+' banned');state.chats=state.chats.filter(c=>c.name!==n);save();show('home')}else alert(`Report ${state.reports[n]}/3`)}
+function setFilter(el,k,v){el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');filter[k]=v;renderStranger()}
+function setMode(m){mode=m;document.getElementById('modeChat').classList.toggle('on',m==='chat');document.getElementById('modeVideo').classList.toggle('on',m==='video');renderStranger()}
+function getFiltered(){return strangers.filter(s=>(filter.gender==='All'||s.gender===filter.gender)&&(filter.country==='All'||s.country===filter.country))}
+function renderStranger(){let f=getFiltered();let s=f[sIndex%(f.length||1)]||strangers[0];currentStrangerName=s.name;let card=document.getElementById('strangerCard');card.style.background=s.color;card.innerHTML=`<h1 style="font-size:42px">${s.name[0]}</h1><h1 style="font-size:32px">${s.name}</h1><p>${s.gender} • ${s.country}</p>`}
+function nextStranger(){if(!state.isVIP&&state.coins<10){alert('No Coins!');show('vip');return}if(!state.isVIP)state.coins-=10;sIndex++;save();renderStranger()}
+function reportStranger(){alert('Reported');nextStranger()}
+function chatStranger(){let s=strangers[sIndex%strangers.length];if(!state.chats.find(c=>c.name===s.name))state.chats.unshift({id:Date.now().toString(),name:s.name,last:'Hi from Meet 👋',time:'Now',color:'#FF2E88',unread:0,dp:'',bio:''});save();openChat(s.name)}
+// SAVAchat one-to-one WebRTC calling. The SQL setup file supplied with this HTML
+// creates the protected profile, call-signal and ICE-candidate tables.
+let savaCallPc=null,savaCallStream=null,savaCallId=null,savaCallChannel=null,savaIceChannel=null,savaIncomingCall=null,savaCurrentUserId=null,savaCallDirection=null,savaCallType='voice',savaCallPeerId=null,savaCallMuted=false,savaCameraEnabled=true,savaCallHandled=new Set(),savaPendingLocalIce=[],savaPendingRemoteIce=[];
+const SAVA_RTC_CONFIG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+async function registerSavaCallProfile(user){
+  if(!user?.id)return;
+  // Prefer the name currently shown in the app, then the sign-up metadata.
+  // This also repairs profiles created by older versions with a blank name.
+  const displayName=String(state?.myName||(user.user_metadata&&user.user_metadata.display_name)||user.email?.split('@')[0]||'SAVAchat user').trim();
+  const {error}=await supabase.from('sava_call_profiles').upsert({
+    user_id:user.id,
+    display_name:displayName,
+    email:user.email||null,
+    updated_at:new Date().toISOString()
+  },{onConflict:'user_id'});
+  if(error)throw new Error('Could not publish this account to Find More: '+error.message);
+  savaCurrentUserId=user.id;
+}
+async function getSavaCallUser(){const {data,error}=await supabase.auth.getUser();if(error||!data.user)throw new Error('Please log in again before making a call.');savaCurrentUserId=data.user.id;return data.user}
+async function findSavaCallRecipient(displayName,preferredUserId){if(preferredUserId){const {data,error}=await supabase.from('sava_call_profiles').select('user_id,display_name').eq('user_id',preferredUserId).maybeSingle();if(error)throw new Error('Could not find this SAVAchat account. '+error.message);if(!data||data.user_id===savaCurrentUserId)throw new Error('This account is not available for calling.');return data}const {data,error}=await supabase.from('sava_call_profiles').select('user_id,display_name').ilike('display_name',displayName).limit(3);if(error)throw new Error('Could not find this user. Check that the call database setup has been completed. '+error.message);const matches=(data||[]).filter(x=>x.user_id!==savaCurrentUserId);if(!matches.length)throw new Error('This person has not registered a SAVAchat calling profile yet. Ask them to log in to the updated app first.');if(matches.length>1)throw new Error('More than one user has this name. Ask the person to choose a unique display name, then try again.');return matches[0]}
+function setSavaCallStatus(message){const el=document.getElementById('callStatusText');if(el)el.textContent=message}
+function openCall(type,name){startSavaCall(type,name||currentChat).catch(e=>{console.error(e);alert(e.message||'Could not start the call.')})}
+async function startSavaCall(type,name){await ensureSupabase();const user=await getSavaCallUser();if(!window.RTCPeerConnection||!navigator.mediaDevices?.getUserMedia)throw new Error('This browser does not support internet calls. Open SAVAchat in Chrome over HTTPS.');if(savaCallPc)await cleanupSavaCall(false);const recipient=await findSavaCallRecipient(name,getChatByName(name).peerUserId);savaCallType=type==='video'?'video':'voice';savaCallDirection='outgoing';savaCallPeerId=recipient.user_id;currentChat=name;const c=getChatByName(name);document.getElementById('callAvatar').innerHTML=c.dp?`<img src="${c.dp}">`:name[0];document.getElementById('callAvatar').style.background=c.color;document.getElementById('callName').textContent=name;document.getElementById('callType').textContent=savaCallType==='video'?'📹 Video Call':'📞 Voice Call';document.getElementById('remoteCallVideo').style.display=savaCallType==='video'?'block':'none';document.getElementById('localCallVideo').style.display=savaCallType==='video'?'block':'none';show('call');setSavaCallStatus('Requesting microphone and camera…');savaCallStream=await navigator.mediaDevices.getUserMedia({audio:true,video:savaCallType==='video'});document.getElementById('localCallVideo').srcObject=savaCallStream;savaCallPc=new RTCPeerConnection(SAVA_RTC_CONFIG);savaCallStream.getTracks().forEach(t=>savaCallPc.addTrack(t,savaCallStream));savaCallPc.ontrack=e=>{const v=document.getElementById('remoteCallVideo');if(v&&e.streams[0])v.srcObject=e.streams[0]};savaCallPc.onicecandidate=e=>{if(e.candidate){if(savaCallId)sendSavaIceCandidate(e.candidate).catch(console.error);else savaPendingLocalIce.push(e.candidate)}};savaCallPc.onconnectionstatechange=()=>{const st=savaCallPc?.connectionState;if(st==='connected')setSavaCallStatus('Connected');else if(st==='connecting')setSavaCallStatus('Connecting…');else if(st==='failed')setSavaCallStatus('Connection failed. A TURN server may be required on this network.');else if(st==='disconnected')setSavaCallStatus('Connection interrupted…')};const offer=await savaCallPc.createOffer();await savaCallPc.setLocalDescription(offer);const {data,error}=await supabase.from('sava_call_signals').insert({caller_id:user.id,callee_id:recipient.user_id,call_type:savaCallType,offer:savaCallPc.localDescription.toJSON(),status:'ringing'}).select('id').single();if(error)throw new Error('Could not send call invitation: '+error.message);savaCallId=data.id;await subscribeSavaCallSignal(savaCallId);await subscribeSavaIce(savaCallId);for(const candidate of savaPendingLocalIce.splice(0))await sendSavaIceCandidate(candidate);setSavaCallStatus('Calling '+recipient.display_name+'…')}
+async function subscribeSavaCallSignal(id){if(savaCallChannel){await supabase.removeChannel(savaCallChannel);savaCallChannel=null}savaCallChannel=supabase.channel('sava-call-'+id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'sava_call_signals',filter:'id=eq.'+id},async payload=>{const row=payload.new;if(row.status==='declined'||row.status==='ended'){setSavaCallStatus(row.status==='declined'?'Call declined':'Call ended');setTimeout(()=>cleanupSavaCall(true),1000);return}if(row.answer&&savaCallDirection==='outgoing'&&savaCallPc&&!savaCallPc.currentRemoteDescription){try{await savaCallPc.setRemoteDescription(new RTCSessionDescription(row.answer));await drainSavaRemoteIce();setSavaCallStatus('Ringing…')}catch(e){console.error(e)}}}).subscribe()}
+async function subscribeSavaIce(id){if(savaIceChannel){await supabase.removeChannel(savaIceChannel);savaIceChannel=null}savaIceChannel=supabase.channel('sava-ice-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'sava_call_ice',filter:'call_id=eq.'+id},async payload=>{const row=payload.new;if(row.sender_id===savaCurrentUserId||!savaCallPc||!row.candidate)return;await applySavaRemoteIce(row.candidate)}).subscribe();const {data,error}=await supabase.from('sava_call_ice').select('sender_id,candidate').eq('call_id',id).order('id');if(!error)for(const row of data||[])if(row.sender_id!==savaCurrentUserId)await applySavaRemoteIce(row.candidate)}
+async function applySavaRemoteIce(candidate){if(!savaCallPc||!candidate)return;if(!savaCallPc.remoteDescription){savaPendingRemoteIce.push(candidate);return}try{await savaCallPc.addIceCandidate(new RTCIceCandidate(candidate))}catch(e){console.warn('ICE candidate rejected',e)}}
+async function drainSavaRemoteIce(){const queued=savaPendingRemoteIce.splice(0);for(const candidate of queued)await applySavaRemoteIce(candidate)}
+async function sendSavaIceCandidate(candidate){if(!savaCallId||!savaCurrentUserId)return;const {error}=await supabase.from('sava_call_ice').insert({call_id:savaCallId,sender_id:savaCurrentUserId,candidate:candidate.toJSON()});if(error)console.warn('Could not send network candidate:',error.message)}
+async function startSavaIncomingCallListener(){await ensureSupabase();const user=await getSavaCallUser();if(window.savaIncomingChannel)await supabase.removeChannel(window.savaIncomingChannel);window.savaIncomingChannel=supabase.channel('sava-incoming-'+user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'sava_call_signals',filter:'callee_id=eq.'+user.id},payload=>{const row=payload.new;if(row.status==='ringing'&&!savaCallPc&&!savaIncomingCall&&!savaCallHandled.has(row.id)){savaIncomingCall=row;showIncomingSavaCall(row).catch(console.error)}}).subscribe()}
+async function showIncomingSavaCall(row){const {data}=await supabase.from('sava_call_profiles').select('display_name').eq('user_id',row.caller_id).maybeSingle();document.getElementById('incomingCallName').textContent=data?.display_name||'SAVAchat user';document.getElementById('incomingCallKind').textContent=row.call_type==='video'?'📹 Incoming video call':'📞 Incoming voice call';document.getElementById('incomingCallModal').classList.remove('hidden');savaCallHandled.add(row.id)}
+async function acceptSavaCall(){const row=savaIncomingCall;if(!row)return;try{await ensureSupabase();const user=await getSavaCallUser();savaCallId=row.id;savaCallType=row.call_type;savaCallDirection='incoming';savaCallPeerId=row.caller_id;const {data:caller}=await supabase.from('sava_call_profiles').select('display_name').eq('user_id',row.caller_id).maybeSingle();currentChat=caller?.display_name||'SAVAchat user';document.getElementById('callName').textContent=currentChat;document.getElementById('callType').textContent=savaCallType==='video'?'📹 Video Call':'📞 Voice Call';document.getElementById('incomingCallModal').classList.add('hidden');document.getElementById('remoteCallVideo').style.display=savaCallType==='video'?'block':'none';document.getElementById('localCallVideo').style.display=savaCallType==='video'?'block':'none';show('call');setSavaCallStatus('Connecting…');savaCallStream=await navigator.mediaDevices.getUserMedia({audio:true,video:savaCallType==='video'});document.getElementById('localCallVideo').srcObject=savaCallStream;savaCallPc=new RTCPeerConnection(SAVA_RTC_CONFIG);savaCallStream.getTracks().forEach(t=>savaCallPc.addTrack(t,savaCallStream));savaCallPc.ontrack=e=>{if(e.streams[0])document.getElementById('remoteCallVideo').srcObject=e.streams[0]};savaCallPc.onicecandidate=e=>{if(e.candidate)sendSavaIceCandidate(e.candidate).catch(console.error)};savaCallPc.onconnectionstatechange=()=>{if(savaCallPc?.connectionState==='connected')setSavaCallStatus('Connected');else if(savaCallPc?.connectionState==='failed')setSavaCallStatus('Connection failed. A TURN server may be required on this network.')};await savaCallPc.setRemoteDescription(new RTCSessionDescription(row.offer));await drainSavaRemoteIce();await subscribeSavaIce(row.id);const answer=await savaCallPc.createAnswer();await savaCallPc.setLocalDescription(answer);const {error}=await supabase.from('sava_call_signals').update({answer:savaCallPc.localDescription.toJSON(),status:'accepted'}).eq('id',row.id);if(error)throw error;savaIncomingCall=null}catch(e){console.error(e);alert('Could not answer call: '+(e.message||e));await endSavaCall()}}
+async function declineSavaCall(){const row=savaIncomingCall;document.getElementById('incomingCallModal').classList.add('hidden');savaIncomingCall=null;if(row){try{await supabase.from('sava_call_signals').update({status:'declined'}).eq('id',row.id)}catch(e){console.warn(e)}}}
+async function endSavaCall(){const id=savaCallId;try{if(id&&supabase&&savaCurrentUserId)await supabase.from('sava_call_signals').update({status:'ended'}).eq('id',id)}catch(e){console.warn(e)}await cleanupSavaCall(true)}
+async function cleanupSavaCall(returnHome){if(savaCallStream){savaCallStream.getTracks().forEach(t=>t.stop());savaCallStream=null}if(savaCallPc){savaCallPc.ontrack=null;savaCallPc.onicecandidate=null;savaCallPc.close();savaCallPc=null}for(const id of ['localCallVideo','remoteCallVideo']){const v=document.getElementById(id);if(v)v.srcObject=null}if(savaCallChannel){await supabase.removeChannel(savaCallChannel);savaCallChannel=null}if(savaIceChannel){await supabase.removeChannel(savaIceChannel);savaIceChannel=null}document.getElementById('incomingCallModal').classList.add('hidden');savaIncomingCall=null;savaCallId=null;savaCallPeerId=null;savaCallDirection=null;savaCallMuted=false;savaCameraEnabled=true;savaPendingLocalIce=[];savaPendingRemoteIce=[];if(returnHome)show('home')}
+function toggleCallMute(){if(!savaCallStream)return;savaCallMuted=!savaCallMuted;savaCallStream.getAudioTracks().forEach(t=>t.enabled=!savaCallMuted);document.getElementById('muteCallBtn').textContent=savaCallMuted?'🔇 Unmute':'🎤 Mute'}
+function toggleCallCamera(){if(!savaCallStream)return;savaCameraEnabled=!savaCameraEnabled;savaCallStream.getVideoTracks().forEach(t=>t.enabled=savaCameraEnabled);document.getElementById('cameraCallBtn').textContent=savaCameraEnabled?'📷 Camera off':'📷 Camera on'}
+function toggleMute(b){b.textContent=b.textContent==='Mute'?'Unmute':'Mute'}
+function switchUpdatesTab(tab){updatesTab=tab;['status','shorts','channels'].forEach(x=>{let b=document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)+'Btn'),p=document.getElementById('updates'+x.charAt(0).toUpperCase()+x.slice(1)+'Tab');if(b)b.classList.toggle('on',tab===x);if(p)p.classList.toggle('hidden',tab!==x)});if(tab==='shorts')renderShorts();if(tab==='status')renderStatusPage();if(tab==='channels')renderChannels();updateFloatingButtons('status')}
+let savaChannels=(()=>{try{return JSON.parse(localStorage.getItem('sava_channels_v1'))||[]}catch(e){return[]}})();if(!savaChannels.length)savaChannels=[{id:'official',name:'SAVAchat Official',handle:'@savachat',about:'Official news and updates',emoji:'💙',followers:1250,following:false,posts:[]},{id:'football',name:'Uganda Football',handle:'@ugfootball',about:'Football news and match updates',emoji:'⚽',followers:840,following:false,posts:[]},{id:'music',name:'Afrobeats Daily',handle:'@afrobeats',about:'New music and trending sounds',emoji:'🎵',followers:632,following:false,posts:[]}];let activeChannelId=null;function saveChannels(){try{localStorage.setItem('sava_channels_v1',JSON.stringify(savaChannels))}catch(e){}}
+
+function channelIdentity(){return String(state.email||state.myName||'').trim().toLowerCase()}
+function channelCanPost(c){let who=channelIdentity();return !!who&&(who===String(c.creator||'').toLowerCase()||(c.editors||[]).includes(who))}
+function channelCanManage(c){return !!channelIdentity()&&channelIdentity()===String(c.creator||'').toLowerCase()}
+function renderChannels(){let q=(document.getElementById('channelSearch')?.value||'').toLowerCase(),list=document.getElementById('channelList');if(!list)return;list.innerHTML=savaChannels.filter(c=>(c.name+c.handle+c.about).toLowerCase().includes(q)).map((c,i)=>`<div class="chatRow" onclick="openChannel('${c.id||i}')" style="cursor:pointer"><div class="avatar" style="background:#1E3A8A;font-size:26px">${c.emoji}</div><div style="flex:1;min-width:0"><b>${c.name}</b><p style="color:#93C5FD;font-size:12px;margin-top:4px">${c.handle} · ${c.followers} followers</p><p style="font-size:13px;margin-top:3px">${c.about}</p></div><button class="btn ${c.following?'gray':''}" style="width:auto;margin:0;padding:9px 12px" onclick="event.stopPropagation();toggleChannel(${i})">${c.following?'Following':'Follow'}</button></div>`).join('')||'<p style="color:#93C5FD;padding:18px;text-align:center">No channels found.</p>'}
+function openChannel(id){activeChannelId=id;let c=savaChannels.find(x=>String(x.id||savaChannels.indexOf(x))===String(id));if(!c)return;document.getElementById('channelList').classList.add('hidden');document.getElementById('channelSearch').parentElement.classList.add('hidden');document.getElementById('channelFeed').classList.remove('hidden');document.getElementById('channelFeedHead').innerHTML=`<b style="font-size:18px">${c.emoji} ${c.name}</b><p style="color:#93C5FD;margin-top:6px">${c.handle} · ${c.followers} followers</p><p style="margin-top:6px">${c.about}</p>${channelCanManage(c)?'<button class="btn purple" style="margin-top:10px" onclick="manageChannel()">⚙️ Channel settings</button>':''}`;document.getElementById('channelPostComposer').classList.toggle('hidden',!channelCanPost(c));renderChannelPosts()}
+function closeChannelFeed(){document.getElementById('channelFeed').classList.add('hidden');document.getElementById('channelList').classList.remove('hidden');document.getElementById('channelSearch').parentElement.classList.remove('hidden');activeChannelId=null}
+function renderChannelPosts(){let c=savaChannels.find(x=>String(x.id||savaChannels.indexOf(x))===String(activeChannelId));if(!c)return;document.getElementById('channelPosts').innerHTML=(c.posts||[]).slice().reverse().map(p=>`<div class="cardBox"><b>${p.author||'SAVAchat user'}</b><small style="float:right;color:#93C5FD">${p.time||''}</small><p style="white-space:pre-wrap;margin-top:8px">${String(p.text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>${channelCanPost(c)?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn gray" style="margin:0" onclick="editChannelPost('${p.id}')">Edit</button><button class="btn gray" style="margin:0" onclick="deleteChannelPost('${p.id}')">Delete</button></div>`:''}</div>`).join('')||'<p style="text-align:center;color:#93C5FD;padding:20px">No updates yet.</p>'}
+function publishChannelPost(){let c=savaChannels.find(x=>String(x.id||savaChannels.indexOf(x))===String(activeChannelId)),input=document.getElementById('channelPostText'),txt=input.value.trim();if(!c||!txt)return;if(!channelCanPost(c)){savaNotify('Only the creator and selected channel editors can post','🔒');return}c.posts=c.posts||[];c.posts.push({id:Date.now().toString(),author:state.myName||'SAVAchat user',editor:channelIdentity(),text:txt,time:new Date().toLocaleString()});input.value='';saveChannels();renderChannelPosts();savaNotify('Update posted','📢')}
+function editChannelPost(id){let c=savaChannels.find(x=>String(x.id||savaChannels.indexOf(x))===String(activeChannelId)),p=c?.posts?.find(x=>String(x.id)===String(id));if(!c||!p||!channelCanPost(c))return;let t=prompt('Edit channel update',p.text);if(t===null||!t.trim())return;p.text=t.trim();p.time=new Date().toLocaleString()+' (edited)';saveChannels();renderChannelPosts()}
+function deleteChannelPost(id){let c=savaChannels.find(x=>String(x.id||savaChannels.indexOf(x))===String(activeChannelId));if(!c||!channelCanPost(c))return;c.posts=(c.posts||[]).filter(x=>String(x.id)!==String(id));saveChannels();renderChannelPosts()}
+function manageChannel(){let c=savaChannels.find(x=>String(x.id||savaChannels.indexOf(x))===String(activeChannelId));if(!c||!channelCanManage(c))return;let raw=prompt('Choose who can post and edit channel updates. Enter their exact account email addresses, separated by commas. Only the creator can change this list.',(c.editors||[]).join(', '));if(raw===null)return;c.editors=Array.from(new Set(raw.split(',').map(x=>x.trim().toLowerCase()).filter(x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)&&x!==c.creator)));saveChannels();openChannel(activeChannelId);savaNotify('Channel permissions saved','🔐')}
+function toggleChannel(i){savaChannels[i].following=!savaChannels[i].following;savaChannels[i].followers+=savaChannels[i].following?1:-1;saveChannels();renderChannels();savaNotify(savaChannels[i].following?'Channel followed':'Unfollowed channel','📢')}
+function createChannel(){let who=channelIdentity();if(!who){savaNotify('Log in first to create a channel','🔒');return}let name=prompt('Enter your channel name');if(!name||!name.trim())return;let about=prompt('What is your channel about?')||'New SAVAchat channel';savaChannels.unshift({id:Date.now().toString(),name:name.trim(),handle:'@'+name.trim().toLowerCase().replace(/[^a-z0-9]+/g,''),about,emoji:'📢',followers:0,following:true,creator:who,editors:[],posts:[]});saveChannels();renderChannels();savaNotify('Channel created. Only you can post until you select editors.','📢')}
+function switchShortsFilter(m){shortsMode=m;renderShorts()}
+function filterShorts(cat,el){shortsFilter=cat;document.querySelectorAll('#shortsCategories .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderShorts()}
+function getAllShorts(){return[...state.myShorts.map(s=>({...s,isMine:true})),...state.shorts.map(s=>({...s,isMine:false}))]}
+function getFilteredShorts(){let a=getAllShorts();if(shortsMode==='following')a=a.filter(s=>s.following||s.isMine);if(shortsFilter!=='All')a=a.filter(s=>s.category===shortsFilter);return a}
+function renderShorts(){let list=getFilteredShorts();let el=document.getElementById('shortsList');if(!el)return;if(!list.length){el.innerHTML='<p style="text-align:center;color:#999;padding:30px">No shorts yet</p>';return}el.innerHTML=list.map(s=>{let idx=getAllShorts().findIndex(x=>x.title===s.title&&x.user===s.user);return`<div class="shortCard" onclick="openShortViewer(${idx})">${s.media?`<video src="${s.media}" muted preload="metadata"></video>`:`<div style="position:absolute;top:0;left:0;width:100%;height:100%;background:${s.thumbColor};display:flex;align-items:center;justify-content:center;font-size:120px">${s.thumbEmoji}</div>`}<div class="shortActions"><div class="shortActionBtn ${s.liked?'liked':''}" onclick="event.stopPropagation();likeShortFromList(${idx})">❤️<span>${s.likes}</span></div><div class="shortActionBtn" onclick="event.stopPropagation();openShortViewer(${idx})">💬<span>${s.comments?s.comments.length:0}</span></div></div><div class="shortOverlay"><div style="display:flex;gap:8px;align-items:center"><div style="width:36px;height:36px;border-radius:50%;background:${s.color};display:flex;align-items:center;justify-content:center;font-weight:900">${s.user[0]}</div><b>${s.user}</b><span style="margin-left:auto;font-size:12px">👀 ${s.views}</span></div><p style="font-size:14px;margin-top:6px;font-weight:700">${s.title}</p><p style="font-size:12px;color:#ccc">${s.caption}</p></div></div>`}).join('')}
+function likeShortFromList(idx){let s=getAllShorts()[idx];if(!s)return;let o=s.isMine?state.myShorts.find(x=>x.title===s.title):state.shorts.find(x=>x.title===s.title);if(!o)return;if(o.liked){o.liked=false;o.likes=Math.max(0,o.likes-1)}else{o.liked=true;o.likes++}save();renderShorts()}
+function openUploadShort(){document.getElementById('uploadShortModal').classList.remove('hidden')}function closeUploadShort(){document.getElementById('uploadShortModal').classList.add('hidden');pendingShortMedia='';document.getElementById('shortVideoPreview').innerHTML=''}
+function previewShortVideo(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{pendingShortMedia=e.target.result;document.getElementById('shortVideoPreview').innerHTML=`<video src="${pendingShortMedia}" controls style="width:100%"></video>`};r.readAsDataURL(f)}
+function postShort(){let title=document.getElementById('shortTitle').value.trim();let cap=document.getElementById('shortCaption').value.trim();if(!pendingShortMedia)return alert('Pick a video first 🎬');if(!title)title='My Short 🎬';state.myShorts.unshift({user:state.myName,color:'#FF2E88',title,caption:cap||'#SAVAchat',category:document.getElementById('shortCategory').value,music:'🎵 Music',views:0,likes:0,liked:false,following:true,comments:[],media:pendingShortMedia,thumbColor:'#FF2E88',thumbEmoji:'🎬'});closeUploadShort();save();switchUpdatesTab('shorts');renderShorts();alert('Short posted! ✅ Saved offline')}
+function openShortViewer(idx){currentShortIndex=idx;let s=getAllShorts()[idx];if(!s)return;s.views=(s.views||0)+1;let o=s.isMine?state.myShorts.find(x=>x.title===s.title):state.shorts.find(x=>x.title===s.title);if(o)o.views=s.views;document.getElementById('shortViewer').classList.remove('hidden');renderShortPlayer();save()}
+function renderShortPlayer(){let a=getAllShorts();let s=a[currentShortIndex];if(!s)return;let area=document.getElementById('shortPlayerArea');if(s.media)area.innerHTML=`<video src="${s.media}" controls autoplay loop style="width:100%;height:100%;object-fit:cover"></video>`;else area.innerHTML=`<div style="width:100%;height:100%;background:${s.thumbColor};display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:120px">${s.thumbEmoji}</div><p style="margin-top:12px;font-weight:700;text-align:center;padding:0 20px">${s.title}</p></div>`;document.getElementById('shortPlayerAvatar').textContent=s.user[0];document.getElementById('shortPlayerName').textContent=s.user;document.getElementById('shortPlayerTitle').textContent=s.title;document.getElementById('shortPlayerStats').textContent=`👀 ${s.views} • ❤️ ${s.likes} • 💬 ${s.comments?s.comments.length:0}`;document.getElementById('shortPlayerIndex').textContent=`${currentShortIndex+1} / ${a.length}`;document.getElementById('shortFollowBtn').textContent=s.following?'✓ Following':'+ Follow';let b=document.getElementById('shortLikeBtn');b.classList.toggle('liked',s.liked);b.innerHTML=s.liked?`❤️ Liked • ${s.likes}`:`🤍 Like • ${s.likes}`}
+function closeShortViewer(){let v=document.querySelector('#shortPlayerArea video');if(v)v.pause();document.getElementById('shortViewer').classList.add('hidden');renderShorts()}
+function nextShort(){let a=getAllShorts();if(currentShortIndex+1<a.length){currentShortIndex++;renderShortPlayer()}else alert('No more shorts!')}function prevShort(){if(currentShortIndex>0){currentShortIndex--;renderShortPlayer()}}
+function toggleShortLike(){let s=getAllShorts()[currentShortIndex];let o=s.isMine?state.myShorts.find(x=>x.title===s.title):state.shorts.find(x=>x.title===s.title);if(!o)return;if(o.liked){o.liked=false;o.likes=Math.max(0,o.likes-1)}else{o.liked=true;o.likes++}save();renderShortPlayer();renderShorts()}
+function doubleTapShortLike(){toggleShortLike()}
+function toggleFollowShort(){let s=getAllShorts()[currentShortIndex];let o=s.isMine?state.myShorts.find(x=>x.title===s.title):state.shorts.find(x=>x.title===s.title);if(!o)return;o.following=!o.following;save();renderShortPlayer();renderShorts()}
+function shareShort(){let s=getAllShorts()[currentShortIndex];alert(`Shared: ${s.title}`)}function openDPFromShort(){let s=getAllShorts()[currentShortIndex];if(!s)return;closeShortViewer();setTimeout(()=>openDP(s.user===state.myName?'me':s.user),100)}
+function openShortComments(){document.getElementById('shortCommentSheet').classList.remove('hidden');renderShortComments()}function closeShortComments(){document.getElementById('shortCommentSheet').classList.add('hidden');renderShortPlayer();renderShorts()}
+function renderShortComments(){let s=getAllShorts()[currentShortIndex];if(!s)return;if(!s.comments)s.comments=[];document.getElementById('shortCommentTotal').textContent=s.comments.length;let l=document.getElementById('shortCommentList');l.innerHTML=s.comments.length?s.comments.map(c=>`<div class="commentItem"><div class="commentAvatar">${c.user[0]}</div><div style="flex:1"><b>${c.user}</b> <span style="color:#999;font-size:11px">${c.time}</span><br>${c.text}</div></div>`).join(''):'<p style="text-align:center;color:#999;padding:30px">No comments yet 💬</p>'}
+function postShortComment(){let s=getAllShorts()[currentShortIndex];let o=s.isMine?state.myShorts.find(x=>x.title===s.title):state.shorts.find(x=>x.title===s.title);if(!o)return;if(!o.comments)o.comments=[];let inp=document.getElementById('shortCommentInput');let t=inp.value.trim();if(!t)return;o.comments.push({user:state.myName,text:t,time:'Now',likes:0,liked:false});inp.value='';save();renderShortComments()}
+function ensureLikes(s){if(s.likes===undefined)s.likes=0;if(!s.likedBy)s.likedBy=[];if(!s.reactions)s.reactions={};if(s.liked===undefined)s.liked=false;if(!s.comments)s.comments=[];return s}
+function renderStatusPage(){
+  const myText=document.getElementById('myStatusText');
+  if(myText)myText.textContent=state.myStatuses.length?state.myStatuses.length+' status':'Tap to add photo / video status';
+
+  const myList=document.getElementById('myStatusList');
+  myList.innerHTML=state.myStatuses.map((s,i)=>{
+    ensureLikes(s);
+    const thumb=s.type==='photo'
+      ? `<div class="statusThumb"><img src="${s.media}"></div>`
+      : s.type==='video'
+        ? `<div class="statusThumb"><video src="${s.media}" muted playsinline></video></div>`
+        : s.type==='sticker'
+          ? `<div class="statusThumb" style="font-size:28px">${s.media}</div>`
+          : `<div class="statusThumb" style="background:${s.bg};color:#fff">Aa</div>`;
+    return `<div class="chatRow" onclick="viewMyStatus(${i})" style="cursor:pointer">
+      <div class="statusCircle" style="padding:3px"><div class="statusInner">${thumb}</div></div>
+      <div style="flex:1;min-width:0"><b>My Status</b><p style="color:#7DD3FC;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.caption||s.text||s.type} • ❤️ ${s.likes} • 💬 ${s.comments.length}</p></div>
+      <button onclick="event.stopPropagation();deleteMyStatus(${i})" style="border:none;background:none;color:#fff;padding:8px">🗑️</button>
+    </div>`;
+  }).join('');
+
+  const myStatusRow=document.querySelector('#updatesStatusTab .chatRow');
+  if(myStatusRow){
+    myStatusRow.style.cursor='pointer';
+    myStatusRow.onclick=()=>state.myStatuses.length?viewMyStatus(0):openAddStatus('photo');
+  }
+
+  const list=document.getElementById('statusList');
+  list.innerHTML=state.statuses.map((s,i)=>{
+    ensureLikes(s);
+    const avatar=s.dp
+      ? `<img src="${s.dp}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
+      : `<div class="statusInner" style="background:${s.color||'#FF2E88'}">${(s.name||'?')[0]}</div>`;
+    return `<div class="chatRow" onclick="viewStatus(${i})" style="cursor:pointer">
+      <div class="statusCircle">${avatar}</div>
+      <div style="flex:1;min-width:0"><b>${s.name||'Contact'}</b><p style="color:#7DD3FC;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.caption||s.text||s.type||'New status'} • ❤️ ${s.likes} • 💬 ${s.comments.length}</p></div>
+      <button onclick="likeFromList('friend',${i},event)" style="border:none;background:none;font-size:22px;color:#fff">${s.liked?'❤️':'🤍'}</button>
+      <button onclick="openCommentsFor('friend',${i},event)" style="border:none;background:none;font-size:20px;color:#fff">💬</button>
+    </div>`;
+  }).join('');
+}
+function likeFromList(w,i,e){e.stopPropagation();let s=w==='my'?state.myStatuses[i]:state.statuses[i];ensureLikes(s);toggleLikeFor(s);save();renderStatusPage()}
+function toggleLikeFor(s){ensureLikes(s);if(s.liked){s.liked=false;s.likes=Math.max(0,s.likes-1)}else{s.liked=true;s.likes++}return s}
+function openAddStatus(t){switchStatusType(t||'photo');document.getElementById('addStatusModal').classList.remove('hidden');if(t==='sticker')renderStatusStickers()}
+function closeAddStatus(){document.getElementById('addStatusModal').classList.add('hidden');pendingMedia='';pendingSticker=''}
+function switchStatusType(t){statusType=t;['photo','video','text','sticker'].forEach(x=>{let el=document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1));if(el){el.style.background=t===x?'#FF2E88':'';el.style.color=t===x?'#fff':''}});document.getElementById('photoArea').classList.toggle('hidden',t!=='photo');document.getElementById('videoArea').classList.toggle('hidden',t!=='video');document.getElementById('textArea').classList.toggle('hidden',t!=='text');document.getElementById('stickerArea').classList.toggle('hidden',t!=='sticker');document.getElementById('addStatusTitle').textContent=t==='photo'?'New Photo Status':t==='video'?'New Video Status':t==='sticker'?'New Sticker Status':'New Text Status';if(t==='sticker')renderStatusStickers()}
+function renderStatusStickers(){document.getElementById('statusStickerGrid').innerHTML=Object.values(STICKERS).flat().map(s=>`<div style="font-size:42px;text-align:center;padding:10px;background:#1E293B;border-radius:12px;cursor:pointer" onclick="pickStatusSticker('${s.e}')">${s.e}</div>`).join('')}
+function pickStatusSticker(e){pendingSticker=e;pendingMedia=e;document.getElementById('statusStickerPreview').textContent=e}
+function previewPhoto(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{pendingMedia=e.target.result;document.getElementById('photoPreview').innerHTML=`<img src="${pendingMedia}" style="width:100%">`};r.readAsDataURL(f)}
+function previewVideo(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{pendingMedia=e.target.result;document.getElementById('videoPreview').innerHTML=`<video src="${pendingMedia}" controls style="width:100%"></video>`};r.readAsDataURL(f)}
+function pickBg(el){document.querySelectorAll('.filterBtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');pendingBg=el.dataset.bg;document.getElementById('textPreview').style.background=pendingBg}
+function postStatus(){let cap=document.getElementById('statusCaption').value.trim();let txt=document.getElementById('newStatusText').value.trim();if(statusType==='photo'&&!pendingMedia)return alert('Pick photo first');if(statusType==='video'&&!pendingMedia)return alert('Pick video first');if(statusType==='text'&&!txt)return alert('Write text first');if(statusType==='sticker'&&!pendingSticker)return alert('Pick sticker first');state.myStatuses.push({type:statusType,media:statusType==='text'?'':pendingMedia,text:txt||cap||pendingSticker,caption:cap,bg:pendingBg,time:new Date().toLocaleTimeString(),likes:0,liked:false,likedBy:[],reactions:{},comments:[]});closeAddStatus();save();renderStatusPage();alert('Status posted ✅')}
+function deleteMyStatus(i){if(confirm('Delete?')){state.myStatuses.splice(i,1);save();renderStatusPage()}}
+function showStatusViewer(list,idx,isMine){currentStatusList=list;currentStatusIndex=idx;let s=list[idx];ensureLikes(s);currentStatus=s;currentStatus.isMine=isMine;currentStatus.idx=idx;document.getElementById('viewStatusName').textContent=isMine?'My Status':s.name;let av=document.getElementById('viewStatusAvatar');av.textContent=isMine?state.myName[0]:s.name[0];av.style.background=isMine?'#FF2E88':(s.color||'#FF2E88');document.getElementById('viewStatusTime').textContent=s.time+' • 24h left';document.getElementById('viewCaption').textContent=s.caption||'';document.getElementById('deleteStatusBtn').style.display=isMine?'block':'none';let m=document.getElementById('statusMedia');if(s.type==='photo')m.innerHTML=`<img src="${s.media}">`;else if(s.type==='video')m.innerHTML=`<video src="${s.media}" controls autoplay loop></video>`;else if(s.type==='sticker')m.innerHTML=`<div style="font-size:160px">${s.media}</div>`;else m.innerHTML=`<div style="background:${s.bg};color:#fff;padding:40px;border-radius:20px;font-size:26px">${s.text}</div>`;startProgress(s.type==='video'?15000:5000);updateLikeUI();updateCommentUI();document.getElementById('viewStatus').classList.remove('hidden')}
+function updateLikeUI(){if(!currentStatus)return;ensureLikes(currentStatus);let b=document.getElementById('likeBtn');b.classList.toggle('liked',currentStatus.liked);b.innerHTML=currentStatus.liked?`❤️ Liked • ${currentStatus.likes}`:`🤍 Like • ${currentStatus.likes}`;document.getElementById('viewLikeCount').textContent=`❤️ ${currentStatus.likes} likes`}
+function updateCommentUI(){if(!currentStatus)return;ensureLikes(currentStatus);document.getElementById('viewCommentCount').textContent=currentStatus.comments.length}
+function toggleLike(){if(!currentStatus)return;toggleLikeFor(currentStatus);save();renderStatusPage();updateLikeUI();if(currentStatus.liked)showBigHeart('❤️')}
+function reactStatus(e){if(!currentStatus)return;ensureLikes(currentStatus);currentStatus.myReaction=e;save();updateLikeUI();showBigHeart(e)}
+function doubleTapLike(){if(!currentStatus)return;if(!currentStatus.liked){toggleLikeFor(currentStatus);save();renderStatusPage();updateLikeUI()}showBigHeart('❤️')}
+function showBigHeart(e){let m=document.getElementById('statusMedia');let h=document.createElement('div');h.className='bigHeart';h.textContent=e;h.style.left='40%';h.style.top='40%';m.appendChild(h);setTimeout(()=>h.remove(),800)}
+function openComments(){if(!currentStatus)return;document.getElementById('commentSheet').classList.remove('hidden');renderComments()}
+function openCommentsFor(w,i,e){e.stopPropagation();let s=w==='my'?state.myStatuses[i]:state.statuses[i];ensureLikes(s);currentStatus=s;currentStatus.isMine=(w==='my');currentStatus.idx=i;document.getElementById('commentSheet').classList.remove('hidden');renderComments()}
+function closeComments(){document.getElementById('commentSheet').classList.add('hidden');renderStatusPage()}
+function renderComments(){if(!currentStatus)return;ensureLikes(currentStatus);document.getElementById('commentTotal').textContent=currentStatus.comments.length;let l=document.getElementById('commentList');l.innerHTML=currentStatus.comments.length?currentStatus.comments.map((c,i)=>`<div class="commentItem"><div class="commentAvatar" onclick="openDP('${c.user}',event)">${c.user[0]}</div><div style="flex:1"><b>${c.user}</b> <span style="color:#999;font-size:11px">${c.time}</span><br>${c.text}</div></div>`).join(''):'<p style="text-align:center;color:#999;padding:30px">No comments yet 💬</p>'}
+function postComment(){if(!currentStatus)return;ensureLikes(currentStatus);let inp=document.getElementById('commentInput');let t=inp.value.trim();if(!t)return;currentStatus.comments.push({user:state.myName,text:t,time:'Now',likes:0,liked:false});inp.value='';save();renderComments();updateCommentUI()}
+function startProgress(ms){clearInterval(statusTimer);let bar=document.getElementById('statusProgress');bar.style.width='0%';let st=Date.now();statusTimer=setInterval(()=>{let p=(Date.now()-st)/ms*100;bar.style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(statusTimer);nextStatus()}},100)}
+function viewMyStatus(i){showStatusViewer(state.myStatuses,i,true)}function viewStatus(i){showStatusViewer(state.statuses,i,false)}
+function nextStatus(){if(currentStatusIndex+1<currentStatusList.length)showStatusViewer(currentStatusList,currentStatusIndex+1,currentStatus?.isMine);else closeViewStatus()}
+function closeViewStatus(){clearInterval(statusTimer);let v=document.querySelector('#statusMedia video');if(v)v.pause();document.getElementById('viewStatus').classList.add('hidden')}
+function deleteCurrentStatus(){if(currentStatus?.isMine){state.myStatuses.splice(currentStatus.idx,1);save();renderStatusPage()}closeViewStatus()}
+function replyToStatus(){closeViewStatus();if(currentStatus&&currentStatus.name)openChat(currentStatus.name)}
+function openDPFromStatus(){if(currentStatus){let n=currentStatus.isMine?'me':currentStatus.name;closeViewStatus();setTimeout(()=>openDP(n),100)}}
+function editProfile(){document.getElementById('editNameInput').value=state.myName;document.getElementById('editPhoneInput').value=state.phone;document.getElementById('editBioInput').value=state.bio;document.getElementById('editModal').classList.remove('hidden')}
+function closeEdit(){document.getElementById('editModal').classList.add('hidden')}
+function saveProfile(){let n=document.getElementById('editNameInput').value.trim();if(!n)return alert('Enter name');state.myName=n;state.phone=document.getElementById('editPhoneInput').value.trim()||state.phone;state.bio=document.getElementById('editBioInput').value.trim()||state.bio;closeEdit();save();alert('Profile saved ✅')}
+async function changeAccountEmail(){const email=prompt('Enter your new email address:');if(!email)return;try{await ensureSupabase();}catch(e){savaNotify(e.message,'⚠️');return}const {error}=await supabase.auth.updateUser({email:email.trim()});if(error){savaNotify(error.message,'⚠️');return}savaNotify('Check your new email to confirm the change.','📧');}
+async function changeAccountPassword(){const password=prompt('Enter a new password (at least 6 characters):');if(!password)return;if(password.length<6){savaNotify('Password must be at least 6 characters.','⚠️');return}try{await ensureSupabase();}catch(e){savaNotify(e.message,'⚠️');return}const {error}=await supabase.auth.updateUser({password});if(error){savaNotify(error.message,'⚠️');return}savaNotify('Password updated.','🔒');}
+function toggleTheme(){const light=document.body.classList.toggle('sava-light');localStorage.setItem('savachat_theme',light?'light':'dark');const b=document.getElementById('themeButton');if(b)b.textContent=light?'Light':'Dark';}
+(function(){if(localStorage.getItem('savachat_theme')==='light')document.body.classList.add('sava-light')})();
+function changeAccount(){if(confirm('Change account? You will be signed out and can log in with another SAVAchat account.'))logout()}
+async function logout(){try{if(savaCallPc)await endSavaCall();if(window.savaIncomingChannel){await supabase.removeChannel(window.savaIncomingChannel);window.savaIncomingChannel=null}await ensureSupabase();await supabase.auth.signOut()}catch(e){}try{localStorage.removeItem('savachat_session_backup_v1');localStorage.removeItem('savachat_logged_in_dark')}catch(e){}show('login');updateFloatingButtons('login')}
+function deleteAccount(){if(confirm('Delete account?')){localStorage.clear();location.reload()}}
+function renderGroup(){document.getElementById('groupMembers').innerHTML=['JoJo','Coach','Lepsy','Mudibo'].map(p=>`<label style="display:block;margin:8px 0"><input type="checkbox" value="${p}"> ${p}</label>`).join('');show('group')}
+function createGroup(){let name=document.getElementById('groupName').value.trim();if(!name)return alert('Enter group name');state.chats.unshift({id:Date.now().toString(),name,last:'Group created 👥',time:'Now',color:'#7C5CFF',unread:0,isGroup:true,dp:'',bio:''});save();openChat(name)}
+function watchAd(){state.coins+=20;save();alert(`+20 Coins! Now ${state.coins}`)}function buyCoins(){state.coins+=100;save();alert('100 Coins added')}function buyVIP(){state.isVIP=true;save();alert('VIP Activated 👑')}
+
+/* ===== Reliable one-to-one messaging, realtime presence and offline outbox ===== */
+let savaMessageChannel=null, savaPresenceChannel=null, savaOnlineUsers=new Set(), savaActivePeerId=null;
+let savaMessageSyncBusy=false;
+const SAVA_OUTBOX_KEY='savachat_outbox_v1';
+function savaGetAuthUserId(){return savaCurrentAuthUser?.id||localStorage.getItem('savachat_user_id_v1')||null}
+let savaCurrentAuthUser=null;
+function savaPeerForChat(name){const c=state.chats.find(x=>x.name===name);return c?.peerUserId||c?.id||null}
+function savaOutbox(){try{return JSON.parse(localStorage.getItem(SAVA_OUTBOX_KEY)||'[]')}catch(e){return[]}}
+function savaSaveOutbox(q){try{localStorage.setItem(SAVA_OUTBOX_KEY,JSON.stringify(q))}catch(e){savaNotify('Phone storage is full. Free some space.','⚠️')}}
+function savaEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function savaSetPeerStatus(peerId){
+  const label=document.querySelector('#screen-chat .chatHead small');
+  if(!label)return;
+  const online=peerId&&savaOnlineUsers.has(peerId);
+  label.textContent=online?'🟢 Online • Realtime':'⚪ Offline • Messages will queue';
+}
+function savaRenderConversation(rows){
+  const uid=savaGetAuthUserId();
+  const mapped=(rows||[]).map(r=>({id:r.id,client_id:r.client_id,text:r.body,me:r.sender_id===uid,type:r.message_type||'text',created_at:r.created_at,status:'sent'}));
+  const local=(state.messages[currentChat]||[]).filter(m=>m.pending);
+  state.messages[currentChat]=[...mapped,...local.filter(m=>!mapped.some(x=>x.client_id===m.client_id))];
+  renderMsgs();
+  const el=document.getElementById('msgs');
+  if(el)el.scrollTop=el.scrollHeight;
+  save();
+}
+async function savaLoadConversation(){
+  if(!navigator.onLine||!supabase||!savaGetAuthUserId()||!savaActivePeerId)return;
+  const uid=savaGetAuthUserId(),peer=savaActivePeerId;
+  const {data,error}=await supabase.from('sava_messages').select('id,sender_id,recipient_id,body,message_type,client_id,created_at')
+    .or(`and(sender_id.eq.${uid},recipient_id.eq.${peer}),and(sender_id.eq.${peer},recipient_id.eq.${uid})`)
+    .order('created_at',{ascending:true}).limit(500);
+  if(error)throw error;
+  savaRenderConversation(data||[]);
+}
+async function savaSubscribeConversation(){
+  if(savaMessageChannel){try{await supabase.removeChannel(savaMessageChannel)}catch(e){}savaMessageChannel=null}
+  savaActivePeerId=savaPeerForChat(currentChat);
+  savaSetPeerStatus(savaActivePeerId);
+  if(!savaActivePeerId||!navigator.onLine)return;
+  const uid=savaGetAuthUserId(),peer=savaActivePeerId;
+  savaMessageChannel=supabase.channel('sava-messages-'+[uid,peer].sort().join('-'))
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'sava_messages',filter:'recipient_id=eq.'+uid},payload=>{
+      if(payload.new.sender_id===peer){savaLoadConversation().catch(e=>console.warn('Message refresh failed',e))}
+    })
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'sava_messages',filter:'sender_id=eq.'+uid},payload=>{
+      if(payload.new.recipient_id===peer)savaLoadConversation().catch(e=>console.warn('Message refresh failed',e));
+    }).subscribe();
+  try{await savaLoadConversation()}catch(e){console.error(e);savaNotify('Could not load messages: '+e.message,'⚠️')}
+}
+async function savaSendToServer(item){
+  const uid=savaGetAuthUserId();
+  if(!navigator.onLine||!uid||!item.recipient_id)throw new Error('offline');
+  const {data,error}=await supabase.from('sava_messages').upsert({
+    sender_id:uid,recipient_id:item.recipient_id,body:item.body,
+    message_type:item.message_type||'text',client_id:item.client_id
+  },{onConflict:'sender_id,client_id'}).select().single();
+  if(error)throw error;
+  return data;
+}
+async function savaFlushOutbox(){
+  if(savaMessageSyncBusy||!navigator.onLine||!supabase||!savaGetAuthUserId())return;
+  savaMessageSyncBusy=true;
+  try{
+    const queue=savaOutbox(),remaining=[];
+    for(const item of queue){
+      try{
+        const saved=await savaSendToServer(item);
+        if(item.chat===currentChat&&item.client_id){
+          const arr=state.messages[currentChat]||[];
+          const idx=arr.findIndex(m=>m.client_id===item.client_id);
+          if(idx>=0){arr[idx]={id:saved.id,client_id:saved.client_id,text:saved.body,me:true,type:saved.message_type||'text',status:'sent',created_at:saved.created_at};renderMsgs()}
+        }
+      }catch(e){console.warn('Outbox item retained for retry:',e);remaining.push(item)}
+    }
+    savaSaveOutbox(remaining);save();
+    if(remaining.length===0&&queue.length)savaNotify('All queued messages delivered ✓','✅');
+  }finally{savaMessageSyncBusy=false}
+}
+async function savaSendMessage(type,body){
+  const peer=savaPeerForChat(currentChat);
+  const uid=savaGetAuthUserId();
+  if(!peer){savaNotify('Choose a real SAVAchat user from Find More before sending.','⚠️');return}
+  const item={client_id:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2)),sender_id:uid,recipient_id:peer,chat:currentChat,body,message_type:type||'text',created_at:new Date().toISOString()};
+  if(!state.messages[currentChat])state.messages[currentChat]=[];
+  state.messages[currentChat].push({client_id:item.client_id,text:body,me:true,type:type||'text',pending:true});
+  const chat=state.chats.find(c=>c.name===currentChat);if(chat)chat.last=body;
+  renderMsgs();save();
+  const queue=savaOutbox();queue.push(item);savaSaveOutbox(queue);
+  if(!navigator.onLine){savaNotify('Saved on this phone. It will send automatically when internet returns.','📴');return}
+  try{await ensureSupabase();const saved=await savaSendToServer(item);savaSaveOutbox(savaOutbox().filter(x=>x.client_id!==item.client_id));const arr=state.messages[currentChat]||[];const idx=arr.findIndex(m=>m.client_id===item.client_id);if(idx>=0)arr[idx]={id:saved.id,client_id:saved.client_id,text:saved.body,me:true,type:saved.message_type||'text',status:'sent',created_at:saved.created_at};renderMsgs();save()}
+  catch(e){console.error('Message send deferred:',e);savaNotify('Message saved safely. Delivery will retry automatically.','📴')}
+}
+async function savaStartRealtime(user){
+  if(!user?.id)return;
+  savaCurrentAuthUser=user;localStorage.setItem('savachat_user_id_v1',user.id);
+  if(savaPresenceChannel){try{await supabase.removeChannel(savaPresenceChannel)}catch(e){}}
+  savaPresenceChannel=supabase.channel('sava-live-presence',{config:{presence:{key:user.id}}})
+    .on('presence',{event:'sync'},()=>{const stateNow=savaPresenceChannel.presenceState();savaOnlineUsers=new Set(Object.keys(stateNow));state.chats.forEach(c=>{if(c.peerUserId)c.online=savaOnlineUsers.has(c.peerUserId)});if(savaActivePeerId)savaSetPeerStatus(savaActivePeerId);renderHome()})
+    .subscribe(async status=>{if(status==='SUBSCRIBED'){await savaPresenceChannel.track({user_id:user.id,name:state.myName||user.email,online_at:new Date().toISOString()});await savaFlushOutbox()}});
+  await savaFlushOutbox();
+}
+window.addEventListener('online',()=>{updateOfflineUI();setTimeout(()=>{savaFlushOutbox();if(savaActivePeerId)savaSubscribeConversation().catch(console.error)},500)});
+window.addEventListener('offline',()=>{updateOfflineUI();savaSetPeerStatus(savaActivePeerId)});
+const savaOriginalOpenChat=openChat;
+openChat=function(name){savaOriginalOpenChat(name);savaActivePeerId=savaPeerForChat(name);if(navigator.onLine&&savaGetAuthUserId())ensureSupabase().then(savaSubscribeConversation).catch(e=>savaNotify('Realtime connection unavailable. Messages remain saved locally.','⚠️'))};
+sendMsg=function(type='text',content){const inp=document.getElementById('chatInput');const body=content||inp.value.trim();if(!body)return;if(inp)inp.value='';savaSendMessage(type,body)};
+sendSticker=function(emoji){if(!state.recentStickers.includes(emoji)){state.recentStickers.unshift(emoji);state.recentStickers=state.recentStickers.slice(0,12)}document.getElementById('stickerPanel').classList.add('hidden');savaSendMessage('sticker',emoji)};
+renderMsgs=function(){
+  const arr=state.messages[currentChat]||[],el=document.getElementById('msgs');if(!el)return;
+  el.innerHTML=arr.map(m=>`<div class="bubble ${m.type==='sticker'?'sticker ':''}${m.me?'me':'them'}">${savaEscape(m.text)}${m.pending?'<small style="display:block;font-size:10px;opacity:.75">◷ Sending…</small>':''}</div>`).join('');
+  el.scrollTop=el.scrollHeight;
+};
+const savaOriginalCheckAutoLogin=checkAutoLogin;
+checkAutoLogin=async function(){
+  // A previously authenticated user can open the cached app and local chats
+  // without a network. Authentication and delivery resume when connectivity returns.
+  if(!navigator.onLine&&localStorage.getItem('savachat_logged_in_dark')==='yes'&&localStorage.getItem('savachat_user_id_v1')){
+    document.getElementById('screen-login').classList.add('hidden');
+    document.getElementById('screen-home').classList.remove('hidden');
+    updateUI();renderHome();updateFloatingButtons('home');updateOfflineUI();return true;
+  }
+  const ok=await savaOriginalCheckAutoLogin();
+  if(ok){try{const {data}=await supabase.auth.getUser();if(data.user){savaCurrentAuthUser=data.user;await savaStartRealtime(data.user);if(savaActivePeerId)await savaSubscribeConversation()}}catch(e){console.warn('Realtime startup deferred',e)}}
+  return ok;
+};
+const savaOriginalSubmitAuth=submitAuth;
+submitAuth=async function(){await savaOriginalSubmitAuth();try{const {data}=await supabase?.auth?.getUser();if(data?.user){savaCurrentAuthUser=data.user;await savaStartRealtime(data.user)}}catch(e){console.warn('Realtime startup deferred',e)}};
+
+try{updateUI();renderHome();renderStatusPage();renderShorts()}catch(e){}
+checkAutoLogin().then(auto=>{if(!auto){['home','chat','meet','call','status','profile','vip','group'].forEach(x=>{let el=document.getElementById('screen-'+x);if(el)el.classList.add('hidden')});document.getElementById('screen-login').classList.remove('hidden');updateFloatingButtons('login')}})
+</script></body></html>
