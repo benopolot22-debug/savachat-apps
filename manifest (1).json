@@ -1,8 +1,0 @@
-{
-  "name":"SAVAchat",
-  "short_name":"SAVAchat",
-  "start_url":"./SAVAchat_realtime_offline.html",
-  "display":"standalone",
-  "background_color":"#0A1128",
-  "theme_color":"#1E3A8A"
-}
